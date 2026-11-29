@@ -1,18 +1,146 @@
-# HDD smart test — Official Releases & Updates
+<div align="center">
 
-**© 2026 Jiří Bouda / Pilot Company — All Rights Reserved / Všechna práva vyhrazena**
+# HDD SMART Test
 
-This public repository hosts official release packages and the update manifest (`version.json`) for **HDD smart test** (Windows 10/11 & Linux — Fedora, Linux Mint, Ubuntu, Debian, Arch).
+[![Aktuální verze](https://img.shields.io/github/v/release/Pilotcz01/hdd-smart-test-updates?color=%232563EB&label=Aktu%C3%A1ln%C3%AD%20verze&style=for-the-badge)](https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest)
+[![Celkem stažení](https://img.shields.io/github/downloads/Pilotcz01/hdd-smart-test-updates/total?color=%2322C55E&label=Celkem%20sta%C5%BEen%C3%AD&style=for-the-badge)](https://github.com/Pilotcz01/hdd-smart-test-updates/releases)
+![Platformy](https://img.shields.io/badge/Platformy-Windows%20%7C%20Linux-1E293B?style=for-the-badge)
+[![Licence](https://img.shields.io/badge/Licence-All%20Rights%20Reserved-64748B?style=for-the-badge)](LICENSE)
 
-## Latest Release: v3.3.0
+<br />
 
-- **Windows Installer (64-bit):** [`HDDSmartTest-Setup-3.3.0.exe`](https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/HDDSmartTest-Setup-3.3.0.exe)
-- **Windows SHA-256:** `1032f975610a4ff1e5976cf0368f27416c496a25e991b9ad8479ecdab11356cb` ([`.sha256`](https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/HDDSmartTest-Setup-3.3.0.exe.sha256))
-- **Linux Package (Fedora / Mint / Ubuntu / Debian / Arch — includes `JAK_NAINSTALOVAT.txt`, `HOW_TO_INSTALL.txt` & clickable `INSTALOVAT.desktop`):** [`hdd-smart-test-3.3.0-linux.tar.gz`](https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/hdd-smart-test-3.3.0-linux.tar.gz)
-- **Linux SHA-256:** `cfe42f0b89b7f2d7736865924425f7a1cc3bc2bae8742b74e50187eb21e68783` ([`.sha256`](https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/hdd-smart-test-3.3.0-linux.tar.gz.sha256))
-- **Release Page:** [`v3.3.0 Release`](https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.3.0)
-- **Update Manifest:** `https://raw.githubusercontent.com/Pilotcz01/hdd-smart-test-updates/main/version.json`
+Profesionální nástroj pro **S.M.A.R.T. diagnostiku**, **real-time monitoring zdraví disků**, **správu oddílů** a **1:1 klonování systému** pro **Windows** a **Linux**.  
+Přehledné barevné indikátory zdraví, testy výkonu i povrchu, detekce RAID polí a okamžité přepínání disků v jednom čistém rozhraní se světlým i tmavým motivem.
 
-## Copyright & License
+<br />
 
-Copyright (c) 2026 Jiří Bouda (Pilot Company). All Rights Reserved. See [`LICENSE`](LICENSE).
+<img src="docs/Snímek%20obrazovky%202026-11-29%20170527.png" alt="HDD SMART Test v3.3.0 — Hlavní okno aplikace (S.M.A.R.T. diagnostika)" width="100%" />
+
+*Hlavní okno aplikace (verze v3.3.0) — přehled stavu všech disků, živý graf teploty a tabulka S.M.A.R.T. atributů.*
+
+<br />
+
+<img src="docs/Snímek%20obrazovky%202026-11-29%20170540.png" alt="HDD SMART Test v3.3.0 — Kontextové menu pravého tlačítka s detailními raw informacemi o firmwaru disku" width="100%" />
+
+*Kontextové menu pravého tlačítka myši na kartě disku — přesný raw kód modelu z firmwaru, sériové číslo (S/N), cesta zařízení a rychlé kopírování do schránky.*
+
+</div>
+
+<details>
+<summary><strong>Další náhledy aplikace (Světlý režim, Benchmark, Test povrchu, Správa oddílů, 25 jazyků…)</strong></summary>
+
+<br />
+
+<div align="center">
+
+**Světlý režim (Light Theme — novinka v3.3.0)**  
+<img src="docs/Snímek%20obrazovky%202026-11-29%20170727.png" alt="HDD SMART Test v3.3.0 — Světlý režim" width="100%" />
+
+**Správa oddílů, 1:1 klonování (VSS) a Data Wiper**  
+<img src="docs/Snímek%20obrazovky%202026-11-29%20170632.png" alt="HDD SMART Test v3.3.0 — Správa oddílů a 1:1 klonování" width="100%" />
+
+**Test povrchu (mapa zdraví sektorů 40 × 25 bloků)**  
+<img src="docs/Snímek%20obrazovky%202026-11-29%20170614.png" alt="HDD SMART Test v3.3.0 — Test povrchu" width="100%" />
+
+**Benchmark výkonu (SEQ1M / RND4K / IOPS / P99)**  
+<img src="docs/Snímek%20obrazovky%202026-11-29%20170549.png" alt="HDD SMART Test v3.3.0 — Benchmark" width="100%" />
+
+**Údržba a záchrana**  
+<img src="docs/Snímek%20obrazovky%202026-11-29%20170623.png" alt="HDD SMART Test v3.3.0 — Údržba a záchrana" width="100%" />
+
+**Servis a export reportů (HTML / CSV / JSON)**  
+<img src="docs/Snímek%20obrazovky%202026-11-29%20170642.png" alt="HDD SMART Test v3.3.0 — Servis a reporty" width="100%" />
+
+**Lokalizace do 25 jazyků s vlajkami**  
+<img src="docs/Snímek%20obrazovky%202026-11-29%20170702.png" alt="HDD SMART Test v3.3.0 — Výběr z 25 jazyků" width="100%" />
+
+**Nastavení monitoringu na pozadí a System Tray**  
+<img src="docs/Snímek%20obrazovky%202026-11-29%20170713.png" alt="HDD SMART Test v3.3.0 — Nastavení aplikace" width="60%" />
+
+</div>
+
+</details>
+
+---
+
+## Quick Start
+
+> **HDD SMART Test musí běžet s oprávněním Správce (Administrator / root)**, protože přistupuje přímo k S.M.A.R.T. datům disků, fyzickým sektorům, správě oddílů a 1:1 klonování.
+
+### Windows (10 / 11, 64-bit)
+
+1. Stáhněte nejnovější instalátor (`HDDSmartTest-Setup-3.3.0.exe`) nebo aktuální vydání ze stránky [**GitHub Releases**](https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest).
+2. Spusťte stažený soubor a aplikaci jako **Správce (Administrator)** (instalátor i samotná aplikace vyžádají oprávnění UAC automaticky).
+3. *(Volitelně)* Ověřte integritu staženého instalátoru podle `.sha256` v PowerShellu:
+
+```powershell
+Get-FileHash .\HDDSmartTest-Setup-3.3.0.exe -Algorithm SHA256
+```
+
+### Linux (Fedora, Ubuntu, Linux Mint, Debian, Arch, openSUSE)
+
+Stáhněte archiv `hdd-smart-test-3.3.0-linux.tar.gz` z [**GitHub Releases**](https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest), rozbalte jej a spusťte instalaci i program přes terminál:
+
+```bash
+curl -fLO https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/hdd-smart-test-3.3.0-linux.tar.gz
+tar -xzf hdd-smart-test-3.3.0-linux.tar.gz
+cd hdd-smart-test-3.3.0
+chmod +x install-linux.sh
+./install-linux.sh
+sudo -E ~/.local/bin/hdd-smart-test
+```
+
+> **Tip pro desktopové prostředí:** Po rozbalení archivu můžete instalaci spustit také dvojklikem na přibalený spouštěč `INSTALOVAT.desktop` (podrobný návod najdete v souboru `JAK_NAINSTALOVAT.txt`).
+
+---
+
+## Hlavní funkce
+
+| Funkce | Popis |
+|---|---|
+| **S.M.A.R.T. diagnostika & zdraví disku** | Okamžitý přehled stavu všech fyzických disků (HDD, SATA/NVMe SSD, USB, RAID) s čistými barevnými indikátory ve stylu CrystalDiskInfo (`Dobrý`, `Pozor`, `Kritický`, `Neznámý`), živým grafem teploty, monitoringem na pozadí v System Tray a real-time upozorněními na kritické stavy či přehřátí. |
+| **Detailní info o firmwaru & raw S.M.A.R.T.** | Kliknutím pravým tlačítkem myši na libovolnou kartu disku zobrazíte přesný nezkrácený kód modelu z firmwaru, sériové číslo (S/N) i cestu zařízení s kopírováním do schránky. Kompletní raw S.M.A.R.T. atributy a technické detaily jsou přehledně dostupné v tabulce a sbalitelném panelu. |
+| **1:1 klonování systému & správa oddílů** | Přímé sektorové klonování běžícího systému (VSS na Windows) a kompletní správa oddílů (vytvoření, mazání, změna velikosti, převod MBR/GPT, detekce Windows Storage Spaces / LDM RAID a Linux `mdadm` / `LVM`) bez nutnosti externích nástrojů, včetně bezpečného mazání dat (Data Wiper). |
+| **Benchmark, test povrchu & servisní reporty** | Měření výkonu (SEQ1M / RND4K, IOPS, průměrná a P99 odezva), vizuální test povrchu (40 × 25 bloků s tepelnou ochranou) a export servisních protokolů jedním kliknutím do HTML, CSV a JSON. |
+| **Multiplatformní běh & moderní rozhraní** | Nativní podpora pro **Windows 10/11** i **Linux** (Fedora, Ubuntu, Linux Mint, Debian, Arch, openSUSE), přepracovaný světlý i tmavý motiv, okamžité asynchronní přepínání disků z cache a plná lokalizace do **25 jazyků**. |
+
+---
+
+## Dokumentace a zdroje
+
+- [Podrobná dokumentace (DOKUMENTACE.md)](DOKUMENTACE.md) — kompletní uživatelský a technický přehled funkcí verze `v3.3.0`
+- [HTML dokumentace (DOKUMENTACE.html)](DOKUMENTACE.html) — plně formátovaná webová příručka pro prohlížeč
+- [Přehled změn a vydání (Releases)](https://github.com/Pilotcz01/hdd-smart-test-updates/releases) — stažení aktuální verze `v3.3.0` i starších balíčků
+- [Nahlášení chyby (Issues)](https://github.com/Pilotcz01/hdd-smart-test-updates/issues) — hlášení problémů a návrhy nových funkcí
+
+---
+
+## Podpora projektu
+
+- Pokud vám **HDD SMART Test** pomáhá s diagnostikou, klonováním nebo správou disků, udělte prosím repozitáři hvězdičku (⭐)!
+- Další vývoj aplikace můžete dobrovolně podpořit přes **PayPal** — stačí naskenovat QR kód v mobilní aplikaci PayPal (nebo fotoaparátem telefonu), případně kliknout na tlačítko níže:
+
+<div align="center">
+
+[![Podpořit přes PayPal](https://img.shields.io/badge/Podpo%C5%99it%20p%C5%99es-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/qrcodes/managed/c1e85e0a-1eef-4b56-87be-72ee51580a21)
+
+<br />
+
+<a href="https://www.paypal.com/qrcodes/managed/c1e85e0a-1eef-4b56-87be-72ee51580a21">
+  <img src="assets/paypal_qr.png" alt="PayPal QR kód pro dobrovolnou podporu projektu HDD SMART Test" width="180" />
+</a>
+
+<br />
+
+*Děkujeme za podporu nezávislého vývoje!*
+
+</div>
+
+---
+
+<div align="center">
+
+**Copyright (c) 2026 Jiří Bouda (Pilot Company). All Rights Reserved.**  
+Úplné znění licence naleznete v souboru [LICENSE](LICENSE).
+
+</div>

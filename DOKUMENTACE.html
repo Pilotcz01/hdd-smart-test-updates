@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HDD smart test v3.3.0 — Uživatelská a technická dokumentace</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --good: #22c55e;
+      --caution: #f59e0b;
+      --bad: #ef4444;
+      --unknown: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Inter, Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+    header {
+      background: linear-gradient(135deg, #064e3b 0%, #1e293b 65%);
+      border: 1px solid #22c55e;
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      color: #f8fafc;
+    }
+    header .subtitle {
+      margin: 0 0 12px;
+      color: #bbf7d0;
+      font-size: 1.05rem;
+    }
+    header .meta {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 24px;
+      margin-bottom: 28px;
+    }
+    nav.toc h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      color: var(--accent);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ol {
+      margin: 0;
+      padding-left: 22px;
+      columns: 2;
+      column-gap: 32px;
+    }
+    nav.toc a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 1.38rem;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      color: #f1f5f9;
+      font-size: 1.08rem;
+    }
+    p { margin: 8px 0 12px; }
+    ul, ol { margin: 6px 0 14px; padding-left: 24px; }
+    li { margin-bottom: 5px; }
+    code {
+      background: #0b1220;
+      border: 1px solid #283548;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: "Cascadia Code", Consolas, "Ubuntu Mono", monospace;
+      font-size: 0.9em;
+      color: #7dd3fc;
+    }
+    pre {
+      background: #0b1220;
+      border: 1px solid #283548;
+      border-radius: 8px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: "Cascadia Code", Consolas, "Ubuntu Mono", monospace;
+      font-size: 0.88em;
+      color: #e2e8f0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 0.94rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      color: #93c5fd;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: rgba(15, 23, 42, 0.35); }
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .badge-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .badge-good { border-left: 6px solid var(--good); }
+    .badge-caution { border-left: 6px solid var(--caution); }
+    .badge-bad { border-left: 6px solid var(--bad); }
+    .badge-unknown { border-left: 6px solid var(--unknown); }
+    .badge-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .os-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 720px) {
+      nav.toc ol { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>HDD smart test v3.3.0</h1>
+    <p class="subtitle">Multiplatformní uživatelská a technická dokumentace (Windows 10/11 &amp; Linux)</p>
+    <p class="meta"><strong>&copy; 2026 Jiří Bouda / Pilot Company — All Rights Reserved / Všechna práva vyhrazena</strong></p>
+  </header>
+
+  <nav class="toc">
+    <h2>Obsah dokumentace</h2>
+    <ol>
+      <li><a href="#prehled">Přehled programu a novinky v3.3.0</a></li>
+      <li><a href="#pozdavky">Systémové požadavky (Windows &amp; Linux)</a></li>
+      <li><a href="#indikatory">Barevné indikátory stavu disku</a></li>
+      <li><a href="#nazvy-raid">Čitelné názvy disků, RAID pole a souborové systémy</a></li>
+      <li><a href="#vykon-cache">Okamžité přepínání disků (asynchronní cache)</a></li>
+      <li><a href="#monitoring">Monitoring na pozadí, System Tray, autostart a notifikace</a></li>
+      <li><a href="#single-instance">Ochrana proti vícenásobnému spuštění (Single Instance)</a></li>
+      <li><a href="#lokalizace">Lokalizace (25 jazyků v češtině) a konfigurace</a></li>
+      <li><a href="#zalozky">Přehled všech 7 pracovních záložek</a></li>
+      <li><a href="#logovani">VSS klonování, WMI/VDS, architektura a testy</a></li>
+    </ol>
+  </nav>
+
+  <section id="prehled">
+    <h2>1. Přehled programu a novinky ve verzi 3.3.0</h2>
+    <p><strong>HDD smart test</strong> (Pilot Company) je profesionální multiplatformní diagnostická a servisní aplikace pro pevné disky (HDD), SATA/NVMe SSD, USB úložiště a disková pole (Windows Storage Spaces, Windows dynamické disky / LDM softwarový RAID, Linux <code>mdadm</code> / <code>LVM</code>). Plně podporuje <strong>Windows 10 / 11</strong> a linuxové distribuce <strong>Fedora, Linux Mint, Ubuntu, Debian, Arch Linux i openSUSE</strong>.</p>
+    <h3>Hlavní novinky verze 3.3.0 (a 3.2.0)</h3>
+    <ul>
+      <li><strong>Kompletně přepracovaný světlý režim (Light Theme napříč všemi 7 záložkami, tmavý režim beze změny):</strong> chladně břidlicové hlavní pozadí (<code>#EEF2F6</code>), kontrastní tmavě břidlicová horní lišta (<code>#1E293B</code> se světlým textem <code>#F8FAFC</code>), moderní pilulkové záložky (neaktivní <code>#E2E8F0</code>, aktivní modrá <code>#2563EB</code> s bílým tučným textem), vyvýšené bílé karty <code>QGroupBox</code> (<code>#FFFFFF</code>, <code>1px solid #CBD5E1</code>, <code>border-radius: 10px</code>), opravené čisté šipky <code>QComboBox</code>/<code>QSpinBox</code> (<code>#F1F5F9</code> s tmavou šipkou <code>#334155</code>), modrý gradient <code>QProgressBar</code>, plovoucí bílé kontextové menu s ikonami kopírování, smaragdové zaoblené štítky <em>Dobrý / OK</em> (<code>#15803D</code> na <code>#DCFCE7</code>), bílý podklad grafů i mapy sektorů s 1px mezerami, světlé varovné bannery (<code>#FEF2F2</code> / <code>#DC2626</code>), barevný štítek verdiktu v Servisu a barevně odlišené úrovně v Systémových lozích (<code>INFO</code> <code>#2563EB</code>, <code>DEBUG</code> <code>#64748B</code>, <code>WARNING</code> <code>#B45309</code>, <code>ERROR</code> <code>#DC2626</code>).</li>
+      <li><strong>Čisté barevné indikátory stavu disku:</strong> sytě zelený plný kruh a zelený levý proužek (<code>#22c55e</code>, bez fajfky) pro stav <em>Dobrý</em>, oranžový (<code>#f59e0b</code>) pro <em>Pozor</em>, červený (<code>#ef4444</code>) pro <em>Kritický / Špatný</em> a šedý (<code>#64748b</code>) pro <em>Neznámý</em> — jednotně na horních kartách disků, v hlavním panelu <em>Stav disku</em> i v ikoně oznamovací oblasti (System Tray).</li>
+      <li><strong>Čitelné obchodní názvy disků s kapacitou + jednotné označení na Windows i Linuxu + kontextové menu:</strong> na horních kartách disků i v horním rozbalovacím výběru se zobrazují jednotné, stručné štítky (např. <code>[Disk 0 • /] NVMe • Verbatim Vi3000 256GB • 238.5 GB</code> na Linuxu či <code>[Disk 3] Seagate Exos X18 18TB</code> na Windows; pomocné body <code>/boot/efi</code> a <code>swap</code> patří výhradně do řádku <em>Souborové systémy a přípojné body</em>). Převodník názvů automaticky odstraňuje obecné fráze z firmwaru (<code>Internal PCIe NVMe M.2 SSD</code>, <code>Solid State Drive</code>, <code>NVMe SSD</code>) a rozpoznává další značky (Verbatim, SK hynix, Kioxia, WD SN*, Lexar aj.). Pravým kliknutím na kartu disku se zobrazí přesný nezkrácený kód modelu, cesta zařízení (<code>/dev/nvme0n1</code>) a sériové číslo s rychlým kopírováním do schránky.</li>
+      <li><strong>Detekce RAID polí (Windows i Linux) a souborových systémů:</strong> rozpoznává Windows Storage Spaces, Windows dynamické disky / softwarový RAID 1 (LDM) jako např. <code>Windows RAID 1 (NTFS)</code> i linuxové <code>Linux mdadm RAID 1 (ext4)</code> a <code>Linux LVM (XFS)</code> spolu s tabulkou oddílů (<code>GPT</code> / <code>MBR</code>) a všemi běžnými souborovými systémy.</li>
+      <li><strong>Okamžité přepínání disků bez zasekávání:</strong> kliknutí na kartu disku okamžitě vykreslí data z paměťové cache (bez synchronních volání <code>smartctl</code> / WMI / <code>lsblk</code> v hlavním vlákně); aktualizace probíhají paralelně na pozadí (<code>ThreadPoolExecutor</code> / <code>QThreadPool</code>) a oddíly v záložce Správa oddílů se načítají líně až při jejím zobrazení.</li>
+      <li><strong>Monitoring na pozadí, System Tray, autostart a nativní notifikace:</strong> dynamická tray ikona dle nejhoršího disku, menu (<em>Otevřít</em>, <em>Zkontrolovat nyní</em>, <em>Ukončit</em>), bezpečné ošetření linuxových prostředí bez System Tray, autostart minimalizovaně po startu OS a anti-spam notifikace (Windows Toast + Linux <code>notify-send</code> včetně běhu pod <code>sudo</code>/<code>pkexec</code>).</li>
+      <li><strong>Single Instance ochrana (Windows + Linux):</strong> přes <code>QLocalServer</code> / <code>QLocalSocket</code> — při opětovném spuštění se nová instance ukončí a obnoví běžící okno i ze System Tray do popředí.</li>
+      <li><strong>České názvy všech 25 jazyků bez závorek a srovnané vlajky:</strong> <em>Čeština</em>, <em>Slovenština</em>, <em>Slovinština</em>, <em>Angličtina US</em>, <em>Angličtina UK</em>, <em>Němčina</em>, <em>Polština</em> atd. se svisle přesně zarovnanými vlajkami v přepínači.</li>
+    </ul>
+  </section>
+
+  <section id="pozdavky">
+    <h2>2. Systémové požadavky a oprávnění</h2>
+    <div class="grid-2">
+      <div class="os-box">
+        <h3>Windows 10 / 11 (64-bit)</h3>
+        <ul>
+          <li><strong>Oprávnění:</strong> Administrátor (manifest <code>uac_admin=True</code>) pro plný S.M.A.R.T. přes přibalený <code>smartctl.exe</code>, čtení sektorů <code>\\.\PhysicalDriveX</code>, VSS snímky, LDM/Storage Spaces detekci a WMI/VDS správu oddílů.</li>
+          <li><strong>Služby:</strong> <code>VSS</code> (Volume Shadow Copy) pro 1:1 klonování živého systému, <code>vds</code> / WMI Storage pro oddíly.</li>
+          <li><strong>Instalátor:</strong> kompaktní <code>01_Windows/HDDSmartTest-Setup-3.3.0.exe</code> (~30 MB, Inno Setup + <code>.sha256</code>).</li>
+        </ul>
+      </div>
+      <div class="os-box">
+        <h3>Linux (Fedora, Linux Mint, Ubuntu, Debian, Arch)</h3>
+        <ul>
+          <li><strong>Závislosti:</strong> <code>python3</code>, <code>PySide6</code>, <code>smartmontools</code>, <code>util-linux</code> (<code>lsblk</code>, <code>blkid</code>), <code>e2fsprogs</code>, <code>nvme-cli</code>, <code>parted</code>, <code>gdisk</code>, <code>polkit</code>, <code>libnotify</code> / <code>libnotify-bin</code> (pro <code>notify-send</code>).</li>
+          <li><strong>Oprávnění:</strong> <code>root</code> přes <code>sudo -E</code> nebo <code>pkexec</code> pro plný S.M.A.R.T. a přímý test povrchu.</li>
+          <li><strong>Snadná instalace (3 kroky):</strong> rozbalte přenosný archiv <code>02_Linux/hdd-smart-test-3.3.0-linux.tar.gz</code> (obsahuje návody <code>JAK_NAINSTALOVAT.txt</code> / <code>HOW_TO_INSTALL.txt</code>), spusťte dvojklikem klikací spouštěč <code>INSTALOVAT.desktop</code> (otevře terminál, provede <code>./install-linux.sh</code> a počká na stisk Enter) nebo spusťte v terminálu <code>./install-linux.sh</code>, poté spusťte <strong>HDD Smart Test</strong> z nabídky aplikací. Pro <code>.deb</code> / <code>.rpm</code> balíčky slouží <code>installer/build_linux.sh</code>.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Struktura distribuční složky</h3>
+    <pre>HDD smart test/
+├── 01_Windows/              # Windows instalátor (HDDSmartTest-Setup-3.3.0.exe + .sha256)
+├── 02_Linux/                # Linux balíček (hdd-smart-test-3.3.0-linux.tar.gz + .sha256)
+├── 03_Podklady_a_licence/   # LICENSE, qrcode.png a zdrojové soubory (Soubory_a_zdroje/)
+├── 04_Zalohy_verzi/         # Archiv předchozích verzí (3.2.0, 3.1.0, ...)
+└── DOKUMENTACE.html         # Kompletní uživatelská a technická dokumentace</pre>
+  </section>
+
+  <section id="indikatory">
+    <h2>3. Barevné indikátory stavu disku</h2>
+    <p>Stav každého fyzického disku vyhodnocuje <code>evaluate_health()</code> v modulu <code>smart_monitor.py</code>. Barevný indikátor (čistý plný kruh bez fajfky + barevný levý pruh) se zobrazuje shodně na horních kartách disků, v hlavním panelu <em>Stav disku</em> i na ikoně v oznamovací oblasti (podle nejhoršího disku):</p>
+    <div class="badge-grid">
+      <div class="badge-card badge-good">
+        <div class="badge-title" style="color:#22c55e;"><span class="dot" style="background:#22c55e;"></span>Dobrý (Healthy) — #22c55e</div>
+        <div>Sytě zelený indikátor. Disk bez kritických chyb, bez přemapovaných/podezřelých sektorů a s teplotou pod 50 °C.</div>
+      </div>
+      <div class="badge-card badge-caution">
+        <div class="badge-title" style="color:#f59e0b;"><span class="dot" style="background:#f59e0b;"></span>Pozor (Caution) — #f59e0b</div>
+        <div>Oranžový indikátor. Přemapované (ID 5) nebo podezřelé (ID 197) sektory, nižší životnost SSD (&le; 20 %), skóre &lt; 85 % nebo teplota <strong>&ge; 50 °C</strong>.</div>
+      </div>
+      <div class="badge-card badge-bad">
+        <div class="badge-title" style="color:#ef4444;"><span class="dot" style="background:#ef4444;"></span>Kritický / Špatný (Bad) — #ef4444</div>
+        <div>Červený indikátor. Selhání S.M.A.R.T., překročený kritický práh atributu, skóre &lt; 50 % nebo teplota <strong>&ge; 70 °C</strong>.</div>
+      </div>
+      <div class="badge-card badge-unknown">
+        <div class="badge-title" style="color:#94a3b8;"><span class="dot" style="background:#64748b;"></span>Neznámý (Unknown) — #64748b</div>
+        <div>Šedý indikátor. S.M.A.R.T. není dostupný (např. USB převodník bez SAT pass-through nebo virtuální svazek Storage Spaces).</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nazvy-raid">
+    <h2>4. Čitelné názvy disků, detekce RAID polí a souborové systémy</h2>
+    <h3>Obchodní názvy disků vs. kontextové menu (pravé tlačítko myši)</h3>
+    <p>Funkce <code>format_friendly_drive_name()</code> převádí kryptické výrobní kódy na srozumitelné obchodní názvy s kapacitou, které zůstávají na horních kartách disků i v horním výběru vždy přehledné (např. <code>[Disk 3] Seagate Exos X18 18TB</code>). Přesný modelový kód z firmwaru i sériové číslo jsou okamžitě dostupné <strong>pravým tlačítkem myši přímo na kartě disku</strong> (neaktivní hlavička <code>Model: ...</code> a <code>S/N: ...</code> + akce <em>Kopírovat přesný kód modelu</em>, <em>Kopírovat sériové číslo</em> a <em>Kopírovat kompletní identifikaci disku</em> do schránky, lokalizované do všech 25 jazyků) a také ve sbalitelném panelu <em>Podrobné technické informace</em>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Surový kód modelu (v „Podrobné technické informace“)</th>
+          <th>Zobrazený obchodní název v GUI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>ST18000NM000J-2TV103</code></td><td><strong>Seagate Exos X18 18TB</strong></td></tr>
+        <tr><td><code>TOSHIBA MG09ACA18TE</code></td><td><strong>Toshiba MG09 18TB</strong></td></tr>
+        <tr><td><code>WDC WD40EFZX-68AWUN0</code></td><td><strong>WD Red Plus 4TB</strong></td></tr>
+        <tr><td><code>WDC WD40EFRX</code></td><td><strong>WD Red 4TB</strong></td></tr>
+        <tr><td><code>WDC WD40EZRZ-00GXCB0</code></td><td><strong>WD Blue 4TB</strong></td></tr>
+        <tr><td><code>Samsung SSD 980 PRO 2TB</code></td><td><strong>Samsung SSD 980 PRO 2TB</strong></td></tr>
+        <tr><td><code>KINGSTON SKC3000S1024G</code></td><td><strong>Kingston KC3000 1TB</strong></td></tr>
+        <tr><td><code>Vi3000 Internal PCIe NVMe M.2 SSD 256GB</code></td><td><strong>Verbatim Vi3000 256GB</strong></td></tr>
+        <tr><td><code>SK hynix BC711 HFM512GD3JX013N</code></td><td><strong>SK hynix BC711 512GB</strong></td></tr>
+        <tr><td><code>KIOXIA-EXCERIA PLUS G3 SSD</code></td><td><strong>Kioxia Exceria Plus G3 1TB</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Detekce RAID polí (Windows LDM / Storage Spaces i Linux mdadm / LVM)</h3>
+    <ul>
+      <li><strong>Windows:</strong> přes WMI <code>ROOT\Microsoft\Windows\Storage</code> (<code>MSFT_Disk</code>, <code>MSFT_Partition</code>, <code>MSFT_Volume</code>), <code>Get-StoragePool</code> / <code>Get-VirtualDisk</code> a u dynamických disků (LDM, <code>MbrType=66</code> / LDM GPT GUID) přes čtecí dotaz <code>diskpart list volume</code> (CZ i EN) rozpoznává softwarový RAID 1/0/5 i Storage Spaces. Místo <em>RAW / Neformátováno</em> zobrazí např. <code>Windows RAID 1 (NTFS)</code> včetně tabulky oddílů <code>GPT</code> / <code>MBR</code>.</li>
+      <li><strong>Linux:</strong> dotazuje <code>lsblk -J -b -o NAME,KNAME,MOUNTPOINT,FSTYPE,PTTYPE,LABEL,SIZE,MODEL,SERIAL,TRAN,ROTA,TYPE,PKNAME</code> s fallbackem na <code>blkid -o export</code> a <code>/proc/mounts</code>. Podporuje <code>ext4</code>, <code>Btrfs</code>, <code>XFS</code>, <code>ZFS</code>, <code>swap</code>, <code>FAT32</code>, <code>NTFS</code>, <code>exFAT</code>, <code>RAW / Neformátováno</code> i složené svazky <code>Linux mdadm RAID 1 (ext4)</code> / <code>Linux mdadm RAID</code> a <code>Linux LVM (XFS)</code> spolu s <code>GPT</code> / <code>MBR</code>.</li>
+    </ul>
+
+    <h3>Zpřehledněné GUI se sbalitelným panelem</h3>
+    <ul>
+      <li><strong>Základní přehled:</strong> Název disku, Kapacita, Tabulka oddílů (<code>GPT</code> / <code>MBR</code>), Souborové systémy a přípojné body / písmena jednotek, Barevný stav zdraví, Teplota (včetně živého grafu) a Tabulka S.M.A.R.T. atributů.</li>
+      <li><strong>Rozklikávací panel „Podrobné technické informace“:</strong> Surový nezkrácený kód modelu (HW), cesta zařízení (<code>/dev/nvme0n1</code> / <code>\\.\PhysicalDriveX</code>), Firmware, Sériové číslo, Rozhraní, Přenosový režim, Oddíly, Standard, Funkce, Celkem čtení/zápisů, Otáčky, Počet zapnutí, Doba provozu a Počítadla chyb. Ve výchozím stavu je <strong>sbalený</strong> a stav se ukládá do <code>config.json</code>.</li>
+    </ul>
+  </section>
+
+  <section id="vykon-cache">
+    <h2>5. Okamžité přepínání disků (asynchronní cache) a kompaktní velikost</h2>
+    <ul>
+      <li><strong>Nulové blokování hlavního vlákna:</strong> při kliknutí na kartu disku se okamžitě vykreslí data z paměťové cache <code>SmartCache</code>; žádné synchronní volání <code>smartctl</code>, WMI ani <code>lsblk</code> v GUI vlákně neprobíhá.</li>
+      <li><strong>Paralelní aktualizace na pozadí:</strong> <code>_SmartPollAllWorker</code> využívá <code>ThreadPoolExecutor</code> pro paralelní dotazování všech fyzických disků najednou a při kliknutí na dosud nenačtený disk spouští samostatnou úlohu v <code>QThreadPool</code>.</li>
+      <li><strong>Líné načítání oddílů:</strong> záložka <em>Správa oddílů</em> cachuje výsledky podle disku a načítá oddíly asynchronně až tehdy, když ji uživatel skutečně otevře.</li>
+      <li><strong>Kompaktní sestavení PyInstaller:</strong> vyloučením nepotřebných modulů (<code>QtWebEngine</code>, <code>QtMultimedia</code>, <code>Qt3D</code>, <code>QtPdf</code>, <code>QtQuick</code>, <code>QtQml</code>, <code>QtSql</code>, <code>QtOpenGL</code>, <code>tkinter</code>, <code>numpy</code>, <code>scipy</code>, <code>pandas</code>, <code>matplotlib</code>, <code>PIL</code>) při zachování <code>QtNetwork</code> má finální Windows instalátor velikost kolem <strong>31 MB</strong>.</li>
+    </ul>
+  </section>
+
+  <section id="monitoring">
+    <h2>6. Monitoring na pozadí, System Tray, autostart a notifikace</h2>
+    <h3>System Tray (oznamovací oblast)</h3>
+    <ul>
+      <li>Dynamická ikona (čistý barevný indikátor bez fajfky) se přebarvuje podle nejhoršího aktuálního stavu všech fyzických disků (<code>#22c55e</code> / <code>#f59e0b</code> / <code>#ef4444</code> / <code>#64748b</code>).</li>
+      <li>Menu obsahuje: <strong>Otevřít</strong>, <strong>Zkontrolovat nyní</strong> a <strong>Ukončit</strong>.</li>
+      <li>Na Linuxu je bezpečně ověřeno <code>QSystemTrayIcon.isSystemTrayAvailable()</code>, aby aplikace nikdy nespadla v prostředí bez podpory System Tray.</li>
+    </ul>
+    <h3>Nastavení (⚙ Nastavení) a Autostart</h3>
+    <ul>
+      <li><strong>Minimalizovat do oznamovací oblasti při zavření okna</strong> (<code>minimize_to_tray</code>).</li>
+      <li><strong>Spouštět minimalizovaně po startu OS</strong> (<code>autostart_minimized</code>, parametr <code>--minimized</code>):
+        <ul>
+          <li><em>Windows:</em> úloha v Plánovači úloh (<code>schtasks.exe</code>, <code>HDDSmartTestAutostart</code>, <code>/SC ONLOGON /RL HIGHEST</code> kvůli UAC) s fallbackem na registr <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>.</li>
+          <li><em>Linux:</em> automatická správa <code>~/.config/autostart/hdd-smart-test.desktop</code> (korektně určuje domovskou složku desktopového uživatele i pod <code>sudo</code>/<code>pkexec</code>).</li>
+        </ul>
+      </li>
+      <li><strong>Prahová teplota pro upozornění (°C)</strong> (výchozí <code>55 °C</code>, rozsah 35–95 °C) a zapnutí/vypnutí notifikací.</li>
+    </ul>
+    <h3>Detekce změn a nativní notifikace s anti-spamem</h3>
+    <p><code>BackgroundHealthMonitor</code> (<code>notifier.py</code>) odesílá nativní upozornění při zhoršení stavu disku (<code>Dobrý → Pozor/Kritický</code>, <code>Pozor → Kritický</code>) nebo překročení prahové teploty, zapisuje událost do <code>logs/hdd_smart_test.log</code> a brání zahlcení (15minutový cooldown + 3 °C hystereze). Na Windows používá Toast přes <code>QSystemTrayIcon.showMessage</code>, na Linuxu <code>QSystemTrayIcon.showMessage</code> s fallbackem na <code>notify-send</code> (včetně předání přes <code>SUDO_USER</code>/<code>PKEXEC_UID</code> a <code>DBUS_SESSION_BUS_ADDRESS</code>).</p>
+  </section>
+
+  <section id="single-instance">
+    <h2>7. Ochrana proti vícenásobnému spuštění (Single Instance)</h2>
+    <p>Modul <code>single_instance.py</code> (<code>SingleInstanceGuard</code>) využívá <code>PySide6.QtNetwork.QLocalServer</code> a <code>QLocalSocket</code> pod unikátním klíčem <code>hdd-smart-test-pilot-company-single-instance-v1</code> na Windows i Linuxu. Opětovné spuštění programu odešle běžící instanci příkaz <code>ACTIVATE</code> (čímž ji obnoví i ze System Tray do popředí) a druhá instance se okamžitě ukončí.</p>
+  </section>
+
+  <section id="lokalizace">
+    <h2>8. Lokalizace (25 jazyků v češtině) a konfigurace</h2>
+    <p>Všech 25 jazyků (24 úředních jazyků EU + americká angličtina) má čisté české názvy bez závorek a sjednoceně zarovnané PNG vlajky (28×18 px) pro přesné svislé zarovnání textů v rozbalovacím seznamu:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kód</th>
+          <th>Název v přepínači GUI</th>
+          <th>Vlajka</th>
+          <th>Kód</th>
+          <th>Název v přepínači GUI</th>
+          <th>Vlajka</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>cs</code></td><td><strong>Čeština</strong></td><td><code>cs.png</code></td><td><code>it</code></td><td>Italština</td><td><code>it.png</code></td></tr>
+        <tr><td><code>sk</code></td><td><strong>Slovenština</strong></td><td><code>sk.png</code></td><td><code>lt</code></td><td>Litevština</td><td><code>lt.png</code></td></tr>
+        <tr><td><code>sl</code></td><td><strong>Slovinština</strong></td><td><code>sl.png</code></td><td><code>lv</code></td><td>Lotyština</td><td><code>lv.png</code></td></tr>
+        <tr><td><code>en-US</code></td><td>Angličtina US</td><td><code>en-us.png</code></td><td><code>hu</code></td><td>Maďarština</td><td><code>hu.png</code></td></tr>
+        <tr><td><code>en-GB</code></td><td>Angličtina UK</td><td><code>en-gb.png</code></td><td><code>mt</code></td><td>Maltština</td><td><code>mt.png</code></td></tr>
+        <tr><td><code>bg</code></td><td>Bulharština</td><td><code>bg.png</code></td><td><code>de</code></td><td>Němčina</td><td><code>de.png</code></td></tr>
+        <tr><td><code>da</code></td><td>Dánština</td><td><code>da.png</code></td><td><code>nl</code></td><td>Nizozemština</td><td><code>nl.png</code></td></tr>
+        <tr><td><code>et</code></td><td>Estonština</td><td><code>et.png</code></td><td><code>pl</code></td><td>Polština</td><td><code>pl.png</code></td></tr>
+        <tr><td><code>fi</code></td><td>Finština</td><td><code>fi.png</code></td><td><code>pt</code></td><td>Portugalština</td><td><code>pt.png</code></td></tr>
+        <tr><td><code>fr</code></td><td>Francouzština</td><td><code>fr.png</code></td><td><code>ro</code></td><td>Rumunština</td><td><code>ro.png</code></td></tr>
+        <tr><td><code>hr</code></td><td>Chorvatština</td><td><code>hr.png</code></td><td><code>el</code></td><td>Řečtina</td><td><code>el.png</code></td></tr>
+        <tr><td><code>ga</code></td><td>Irština</td><td><code>ga.png</code></td><td><code>es</code></td><td>Španělština</td><td><code>es.png</code></td></tr>
+        <tr><td><code>sv</code></td><td>Švédština</td><td><code>sv.png</code></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p>Konfigurace se ukládá atomicky do <code>%APPDATA%\HDD smart test\config.json</code> (Windows) nebo <code>~/.config/hdd-smart-test/config.json</code> (Linux).</p>
+  </section>
+
+  <section id="zalozky">
+    <h2>9. Přehled všech 7 pracovních záložek</h2>
+    <ol>
+      <li><strong>Pokročilá diagnostika a S.M.A.R.T.:</strong> barevné karty disků se zeleným/oranžovým/červeným/šedým kruhem, obchodní názvy disků, souborové systémy + RAID + GPT/MBR, sbalitelný panel <em>Podrobné technické informace</em>, živý graf teploty a tabulka ATA/NVMe atributů.</li>
+      <li><strong>Benchmark:</strong> SEQ1M / RND4K, IOPS, průměrná a P99 odezva, přímé I/O.</li>
+      <li><strong>Test povrchu:</strong> sekvenční čtení, rychlé vzorkování, náhodné čtení, Write+Verify, tepelná ochrana, mapa 40×25 bloků, export TXT/CSV.</li>
+      <li><strong>Údržba a záchrana:</strong> formátování nesystémových svazků a přemapování vadných sektorů.</li>
+      <li><strong>Správa oddílů, klonování a Wiper:</strong> fronta operací (Apply/Cancel), 1:1 VSS klonování a Data Wiper (DoD 5220.22-M).</li>
+      <li><strong>Servis a reporty:</strong> zakázkový list, automatický verdikt, historie benchmarků a export HTML/CSV/JSON.</li>
+      <li><strong>Systémové logy:</strong> živý prohlížeč <code>logs/hdd_smart_test.log</code> s filtrováním a exportem.</li>
+    </ol>
+  </section>
+
+  <section id="logovani">
+    <h2>10. 1:1 klonování (VSS), WMI/VDS, architektura a testy</h2>
+    <ul>
+      <li><strong>1:1 klonování (<code>vss_cloner.py</code>):</strong> sektorová migrace živého Windows přes <code>Win32_ShadowCopy</code> (VSS) s bezpečným zamykáním svazků (<code>FSCTL_LOCK_VOLUME</code> / <code>FSCTL_DISMOUNT_VOLUME</code>).</li>
+      <li><strong>Správa oddílů (<code>win_disk_api.py</code>):</strong> oficiální WMI <code>ROOT\Microsoft\Windows\Storage</code> / VDS / Win32 <code>DeviceIoControl</code>, <code>mbr2gpt.exe</code> a čtecí podpora LDM dynamických disků; na Linuxu <code>parted</code>, <code>sgdisk</code>, <code>mkfs.ext4</code>, <code>lsblk</code> a <code>blkid</code>.</li>
+      <li><strong>Aktualizace a podpora:</strong> kanál <code>https://raw.githubusercontent.com/Pilotcz01/hdd-smart-test-updates/main/version.json</code> a PayPal QR kód v dialogu <em>O programu</em>.</li>
+    </ul>
+    <pre>pytest -v
+# nebo:
+python -m unittest discover -s tests -v</pre>
+  </section>
+
+  <footer>
+    <strong>Copyright &copy; 2026 Jiří Bouda (Pilot Company). All Rights Reserved.</strong><br>
+    Veškerá práva vyhrazena. Neoprávněné kopírování, úpravy, dekompilace nebo distribuce bez písemného souhlasu autora jsou zakázány.
+  </footer>
+
+</div>
+</body>
+</html>
