@@ -1,20 +1,23 @@
 {
-  "version": "3.1.0",
+  "version": "3.2.0",
   "url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest",
   "download_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest",
-  "release_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.1.0",
+  "release_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.2.0",
   "downloads": {
     "windows": {
-      "url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.1.0/HDDSmartTest-Setup-3.1.0.exe",
-      "sha256": "f0a4676583e1d77b113adbd7a4ae4932d343a702cfb302619af2441c212acb12",
-      "sha256_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.1.0/HDDSmartTest-Setup-3.1.0.exe.sha256"
+      "url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.2.0/HDDSmartTest-Setup-3.2.0.exe",
+      "sha256": "8790102f02a2686d133cc118800ca86e02498a2e51ffb64e125aa6b143c8bbd4",
+      "sha256_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.2.0/HDDSmartTest-Setup-3.2.0.exe.sha256"
     },
     "linux": {
-      "url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.1.0",
-      "release_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.1.0"
+      "url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.2.0/hdd-smart-test-3.2.0-linux.tar.gz",
+      "tar_gz": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.2.0/hdd-smart-test-3.2.0-linux.tar.gz",
+      "sha256": "e7b12e235546fa1835269ab6016abd3b54f36d19370974bdb178d45212f1481a",
+      "sha256_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.2.0/hdd-smart-test-3.2.0-linux.tar.gz.sha256",
+      "release_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.2.0"
     }
   },
-  "sha256": "f0a4676583e1d77b113adbd7a4ae4932d343a702cfb302619af2441c212acb12",
-  "sha256_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.1.0/HDDSmartTest-Setup-3.1.0.exe.sha256",
-  "notes": "v3.1.0: 25 jazyků (EU + en-US) s grafickými vlaječkami a auto-detekcí OS, 1:1 klonování systémového disku přes Windows VSS, správa oddílů přes oficiální Windows Disk Management API (WMI/VDS/DeviceIoControl), diagnostický log, PayPal podpora a autorská ochrana All Rights Reserved."
+  "sha256": "8790102f02a2686d133cc118800ca86e02498a2e51ffb64e125aa6b143c8bbd4",
+  "sha256_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.2.0/HDDSmartTest-Setup-3.2.0.exe.sha256",
+  "notes": "v3.2.0: Čisté barevné indikátory stavu disku (zelená bez fajfky), čitelné obchodní názvy disků s kapacitou, detekce RAID polí (Windows LDM / Storage Spaces i Linux mdadm / LVM) a souborových systémů (GPT/MBR), okamžité přepínání disků přes asynchronní cache, sbalitelný panel podrobných technických informací, monitoring na pozadí se System Tray, autostartem po startu OS a nativními notifikacemi (Windows Toast + Linux notify-send včetně sudo/pkexec), Single Instance ochrana (QLocalServer/QLocalSocket) a 25 jazyků v češtině se srovnanými vlajkami."
 }
