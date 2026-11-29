@@ -1,5 +1,3 @@
-<div align="center">
-
 # HDD SMART Test
 
 [![Aktuální verze](https://img.shields.io/github/v/release/Pilotcz01/hdd-smart-test-updates?color=%232563EB&label=Aktu%C3%A1ln%C3%AD%20verze&style=for-the-badge)](https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest)
@@ -7,57 +5,45 @@
 ![Platformy](https://img.shields.io/badge/Platformy-Windows%20%7C%20Linux-1E293B?style=for-the-badge)
 [![Licence](https://img.shields.io/badge/Licence-All%20Rights%20Reserved-64748B?style=for-the-badge)](LICENSE)
 
-<br />
-
 Profesionální nástroj pro **S.M.A.R.T. diagnostiku**, **real-time monitoring zdraví disků**, **správu oddílů** a **1:1 klonování systému** pro **Windows** a **Linux**.  
 Přehledné barevné indikátory zdraví, testy výkonu i povrchu, detekce RAID polí a okamžité přepínání disků v jednom čistém rozhraní se světlým i tmavým motivem.
 
-<br />
-
-<img src="docs/Snímek%20obrazovky%202026-11-29%20170527.png" alt="HDD SMART Test v3.3.0 — Hlavní okno aplikace (S.M.A.R.T. diagnostika)" width="100%" />
+![HDD SMART Test v3.3.0 — Hlavní okno aplikace (S.M.A.R.T. diagnostika)](docs/Snímek%20obrazovky%202026-11-29%20170527.png)
 
 *Hlavní okno aplikace (verze v3.3.0) — přehled stavu všech disků, živý graf teploty a tabulka S.M.A.R.T. atributů.*
 
-<br />
-
-<img src="docs/Snímek%20obrazovky%202026-11-29%20170540.png" alt="HDD SMART Test v3.3.0 — Kontextové menu pravého tlačítka s detailními raw informacemi o firmwaru disku" width="100%" />
+![HDD SMART Test v3.3.0 — Kontextové menu pravého tlačítka s detailními raw informacemi o firmwaru disku](docs/Snímek%20obrazovky%202026-11-29%20170540.png)
 
 *Kontextové menu pravého tlačítka myši na kartě disku — přesný raw kód modelu z firmwaru, sériové číslo (S/N), cesta zařízení a rychlé kopírování do schránky.*
-
-</div>
 
 <details>
 <summary><strong>Další náhledy aplikace (Světlý režim, Benchmark, Test povrchu, Správa oddílů, 25 jazyků…)</strong></summary>
 
 <br />
 
-<div align="center">
-
 **Světlý režim (Light Theme — novinka v3.3.0)**  
-<img src="docs/Snímek%20obrazovky%202026-11-29%20170727.png" alt="HDD SMART Test v3.3.0 — Světlý režim" width="100%" />
+![HDD SMART Test v3.3.0 — Světlý režim](docs/Snímek%20obrazovky%202026-11-29%20170727.png)
 
 **Správa oddílů, 1:1 klonování (VSS) a Data Wiper**  
-<img src="docs/Snímek%20obrazovky%202026-11-29%20170632.png" alt="HDD SMART Test v3.3.0 — Správa oddílů a 1:1 klonování" width="100%" />
+![HDD SMART Test v3.3.0 — Správa oddílů a 1:1 klonování](docs/Snímek%20obrazovky%202026-11-29%20170632.png)
 
 **Test povrchu (mapa zdraví sektorů 40 × 25 bloků)**  
-<img src="docs/Snímek%20obrazovky%202026-11-29%20170614.png" alt="HDD SMART Test v3.3.0 — Test povrchu" width="100%" />
+![HDD SMART Test v3.3.0 — Test povrchu](docs/Snímek%20obrazovky%202026-11-29%20170614.png)
 
 **Benchmark výkonu (SEQ1M / RND4K / IOPS / P99)**  
-<img src="docs/Snímek%20obrazovky%202026-11-29%20170549.png" alt="HDD SMART Test v3.3.0 — Benchmark" width="100%" />
+![HDD SMART Test v3.3.0 — Benchmark](docs/Snímek%20obrazovky%202026-11-29%20170549.png)
 
 **Údržba a záchrana**  
-<img src="docs/Snímek%20obrazovky%202026-11-29%20170623.png" alt="HDD SMART Test v3.3.0 — Údržba a záchrana" width="100%" />
+![HDD SMART Test v3.3.0 — Údržba a záchrana](docs/Snímek%20obrazovky%202026-11-29%20170623.png)
 
 **Servis a export reportů (HTML / CSV / JSON)**  
-<img src="docs/Snímek%20obrazovky%202026-11-29%20170642.png" alt="HDD SMART Test v3.3.0 — Servis a reporty" width="100%" />
+![HDD SMART Test v3.3.0 — Servis a reporty](docs/Snímek%20obrazovky%202026-11-29%20170642.png)
 
 **Lokalizace do 25 jazyků s vlajkami**  
-<img src="docs/Snímek%20obrazovky%202026-11-29%20170702.png" alt="HDD SMART Test v3.3.0 — Výběr z 25 jazyků" width="100%" />
+![HDD SMART Test v3.3.0 — Výběr z 25 jazyků](docs/Snímek%20obrazovky%202026-11-29%20170702.png)
 
 **Nastavení monitoringu na pozadí a System Tray**  
 <img src="docs/Snímek%20obrazovky%202026-11-29%20170713.png" alt="HDD SMART Test v3.3.0 — Nastavení aplikace" width="60%" />
-
-</div>
 
 </details>
 
@@ -65,7 +51,7 @@ Přehledné barevné indikátory zdraví, testy výkonu i povrchu, detekce RAID 
 
 ## Quick Start
 
-> **HDD SMART Test musí běžet s oprávněním Správce (Administrator / root)**, protože přistupuje přímo k S.M.A.R.T. datům disků, fyzickým sektorům, správě oddílů a 1:1 klonování.
+> **HDD SMART Test musí být spuštěn jako Správce (Administrator / root)**, protože vyžaduje přímý přístup k S.M.A.R.T. datům disků, fyzickým sektorům, správě oddílů a 1:1 klonování.
 
 ### Windows (10 / 11, 64-bit)
 
@@ -120,27 +106,15 @@ sudo -E ~/.local/bin/hdd-smart-test
 - Pokud vám **HDD SMART Test** pomáhá s diagnostikou, klonováním nebo správou disků, udělte prosím repozitáři hvězdičku (⭐)!
 - Další vývoj aplikace můžete dobrovolně podpořit přes **PayPal** — stačí naskenovat QR kód v mobilní aplikaci PayPal (nebo fotoaparátem telefonu), případně kliknout na tlačítko níže:
 
-<div align="center">
-
 [![Podpořit přes PayPal](https://img.shields.io/badge/Podpo%C5%99it%20p%C5%99es-PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/qrcodes/managed/c1e85e0a-1eef-4b56-87be-72ee51580a21)
-
-<br />
 
 <a href="https://www.paypal.com/qrcodes/managed/c1e85e0a-1eef-4b56-87be-72ee51580a21">
   <img src="assets/paypal_qr.png" alt="PayPal QR kód pro dobrovolnou podporu projektu HDD SMART Test" width="180" />
 </a>
 
-<br />
-
 *Děkujeme za podporu nezávislého vývoje!*
-
-</div>
 
 ---
 
-<div align="center">
-
 **Copyright (c) 2026 Jiří Bouda (Pilot Company). All Rights Reserved.**  
 Úplné znění licence naleznete v souboru [LICENSE](LICENSE).
-
-</div>
