@@ -114,6 +114,14 @@ sudo -E ~/.local/bin/hdd-smart-test
 
 *Děkujeme za podporu nezávislého vývoje!*
 
+### Podporovatelé projektu (Supporters)
+
+Velké poděkování patří všem, kteří podpořili další vývoj projektu **HDD SMART Test** dobrovolným příspěvkem přes **PayPal**.
+
+<!-- supporters -->
+- *Seznam podporovatelů bude postupně doplňován podle zaslaných příspěvků.*
+<!-- /supporters -->
+
 ---
 
 ## Přispěvatelé (Contributors)
