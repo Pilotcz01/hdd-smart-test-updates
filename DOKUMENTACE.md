@@ -107,7 +107,7 @@ pytest -v
 # Sestavení Windows .exe + Inno Setup instalátoru (včetně volitelného -DistDir pro distribuční složku)
 .\installer\build_windows.ps1
 # nebo přímo do distribuční složky (uloží do 01_Windows/ a zálohy do 04_Zalohy_verzi/):
-.\installer\build_windows.ps1 -DistDir "G:\Programy\Programy\Kontrola HDD\HDD smart test"
+.\installer\build_windows.ps1 -DistDir "C:\Cesta\k\distribuci\HDD smart test"
 ```
 
 Linux instalace (Fedora, Linux Mint, Ubuntu, Debian, Arch):
