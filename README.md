@@ -116,5 +116,13 @@ sudo -E ~/.local/bin/hdd-smart-test
 
 ---
 
+## Přispěvatelé (Contributors)
+
+[![Contributors](https://contrib.rocks/image?repo=Pilotcz01/hdd-smart-test-updates)](https://github.com/Pilotcz01/hdd-smart-test-updates/graphs/contributors)
+
+Děkujeme všem, kteří se podílejí na testování, hlášení chyb a dalším rozvoji tohoto projektu.
+
+---
+
 **Copyright (c) 2026 Jiří Bouda (Pilot Company). All Rights Reserved.**  
 Úplné znění licence naleznete v souboru [LICENSE](LICENSE).
