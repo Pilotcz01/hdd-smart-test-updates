@@ -1,23 +1,23 @@
 {
-    "version":  "3.3.0",
-    "url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest",
-    "download_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest",
-    "release_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.3.0",
-    "downloads":  {
-                      "windows":  {
-                                      "url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/HDDSmartTest-Setup-3.3.0.exe",
-                                      "sha256":  "1032f975610a4ff1e5976cf0368f27416c496a25e991b9ad8479ecdab11356cb",
-                                      "sha256_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/HDDSmartTest-Setup-3.3.0.exe.sha256"
-                                  },
-                      "linux":  {
-                                    "url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/hdd-smart-test-3.3.0-linux.tar.gz",
-                                    "tar_gz":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/hdd-smart-test-3.3.0-linux.tar.gz",
-                                    "sha256":  "cfe42f0b89b7f2d7736865924425f7a1cc3bc2bae8742b74e50187eb21e68783",
-                                    "sha256_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/hdd-smart-test-3.3.0-linux.tar.gz.sha256",
-                                    "release_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.3.0"
-                                }
-                  },
-    "sha256":  "1032f975610a4ff1e5976cf0368f27416c496a25e991b9ad8479ecdab11356cb",
-    "sha256_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/HDDSmartTest-Setup-3.3.0.exe.sha256",
-    "notes":  "v3.3.0: Kompletní modernizace světlého režimu (Light Theme) napříč všemi 7 záložkami (hlavní pozadí #EEF2F6, tmavě břidlicová horní lišta #1E293B, moderní pilulkové záložky, vyvýšené bílé karty, opravené šipky ComboBox/SpinBox, plovoucí kontextové menu s ikonami kopírování, smaragdové štítky OK, barevné úrovně logů) a sjednocené stručné zobrazení linuxových disků ([Disk 0 • /] NVMe • Verbatim Vi3000 256GB • 238.5 GB)."
+  "version": "3.3.1",
+  "url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest",
+  "download_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest",
+  "release_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.3.1",
+  "downloads": {
+    "windows": {
+      "url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.1/HDDSmartTest-Setup-3.3.1.exe",
+      "sha256": "24deda4152ef9c9e1e00bfe758df1a7ac994df54331a8aaf93da0197b3d63054",
+      "sha256_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.1/HDDSmartTest-Setup-3.3.1.exe.sha256"
+    },
+    "linux": {
+      "url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.1/hdd-smart-test-3.3.1-linux.tar.gz",
+      "tar_gz": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.1/hdd-smart-test-3.3.1-linux.tar.gz",
+      "sha256": "f4d908203a67e89fed6757c8b473a2e29fcf7a38835fb6090168b020136680c0",
+      "sha256_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.1/hdd-smart-test-3.3.1-linux.tar.gz.sha256",
+      "release_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.3.1"
+    }
+  },
+  "sha256": "24deda4152ef9c9e1e00bfe758df1a7ac994df54331a8aaf93da0197b3d63054",
+  "sha256_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.1/HDDSmartTest-Setup-3.3.1.exe.sha256",
+  "notes": "v3.3.1: Oprava kontrastu rozbalovacího seznamu jazyků ve světlém režimu, výchozí jazyk aplikace při prvním spuštění nastaven natvrdo na češtinu (cs), automatická kontrola aktualizací při startu přes GitHub Releases (timeout 5 s) s viditelnou oznamovací lištou a bezpečné přepsání běžící aplikace při aktualizaci na Windows (UAC RunAs + čekání na ukončení PID) i Linuxu."
 }
