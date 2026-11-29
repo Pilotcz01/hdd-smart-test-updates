@@ -1,23 +1,23 @@
 {
-  "version": "3.3.3",
+  "version": "3.3.4",
   "url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest",
   "download_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest",
-  "release_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.3.3",
+  "release_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.3.4",
   "downloads": {
     "windows": {
-      "url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.3/HDDSmartTest-Setup-3.3.3.exe",
-      "sha256": "8db8b785beb694d5e5c5677f5eece81fcf571e7e04853659f0baab0085974059",
-      "sha256_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.3/HDDSmartTest-Setup-3.3.3.exe.sha256"
+      "url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.4/HDDSmartTest-Setup-3.3.4.exe",
+      "sha256": "7f70a209dbd3300b96d5677f34ed28d93688d1715c246210477d9fab52230093",
+      "sha256_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.4/HDDSmartTest-Setup-3.3.4.exe.sha256"
     },
     "linux": {
-      "url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.3/hdd-smart-test-3.3.3-linux.tar.gz",
-      "tar_gz": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.3/hdd-smart-test-3.3.3-linux.tar.gz",
-      "sha256": "af9fc8b4d734ef7f5b8f93571ad939d6f1cf117950ab74fa98ae76ad5514df49",
-      "sha256_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.3/hdd-smart-test-3.3.3-linux.tar.gz.sha256",
-      "release_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.3.3"
+      "url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.4/hdd-smart-test-3.3.4-linux.tar.gz",
+      "tar_gz": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.4/hdd-smart-test-3.3.4-linux.tar.gz",
+      "sha256": "a533642b1dfcce21523bc0dc30ba2962008d6d1ce721a09d4146da7956e6043a",
+      "sha256_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.4/hdd-smart-test-3.3.4-linux.tar.gz.sha256",
+      "release_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.3.4"
     }
   },
-  "sha256": "8db8b785beb694d5e5c5677f5eece81fcf571e7e04853659f0baab0085974059",
-  "sha256_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.3/HDDSmartTest-Setup-3.3.3.exe.sha256",
-  "notes": "v3.3.3: Výchozí tmavý režim (Dark Mode) při prvním spuštění, automatická detekce jazyka podle OS a státu (Windows UI API, QLocale, locale.getlocale s fallbackem na en-US a Angličtina US na 1. pozici seznamu) a oprava spouštění instalátoru při auto-aktualizaci na Windows (%TEMP%\\hdd_smart_update.cmd s CREATE_NEW_CONSOLE, /SILENT a automatickým restartem v Inno Setup [Run] s čistým prostředím) i Linuxu."
+  "sha256": "7f70a209dbd3300b96d5677f34ed28d93688d1715c246210477d9fab52230093",
+  "sha256_url": "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.4/HDDSmartTest-Setup-3.3.4.exe.sha256",
+  "notes": "v3.3.4: Zamčení aktualizačního kanálu v dialogu O programu (nahrazení editovatelného QLineEdit čistým needitovatelným štítkem QLabel) a ověření plynulého restartu aplikace po tiché aktualizaci /SILENT bez flagu skipifsilent a s vyčištěným prostředím bez _PYI_* proměnných na Windows i Linuxu."
 }

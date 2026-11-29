@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HDD smart test v3.3.3 — Uživatelská a technická dokumentace</title>
+  <title>HDD smart test v3.3.4 — Uživatelská a technická dokumentace</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -194,7 +194,7 @@
 <div class="container">
 
   <header>
-    <h1>HDD smart test v3.3.3</h1>
+    <h1>HDD smart test v3.3.4</h1>
     <p class="subtitle">Multiplatformní uživatelská a technická dokumentace (Windows 10/11 &amp; Linux)</p>
     <p class="meta"><strong>&copy; 2026 Jiří Bouda / Pilot Company — All Rights Reserved / Všechna práva vyhrazena</strong></p>
   </header>
@@ -202,7 +202,7 @@
   <nav class="toc">
     <h2>Obsah dokumentace</h2>
     <ol>
-      <li><a href="#prehled">Přehled programu a novinky v3.3.3</a></li>
+      <li><a href="#prehled">Přehled programu a novinky v3.3.4</a></li>
       <li><a href="#pozdavky">Systémové požadavky (Windows &amp; Linux)</a></li>
       <li><a href="#indikatory">Barevné indikátory stavu disku</a></li>
       <li><a href="#nazvy-raid">Čitelné názvy disků, RAID pole a souborové systémy</a></li>
@@ -216,8 +216,13 @@
   </nav>
 
   <section id="prehled">
-    <h2>1. Přehled programu a novinky ve verzi 3.3.3</h2>
+    <h2>1. Přehled programu a novinky ve verzi 3.3.4</h2>
     <p><strong>HDD smart test</strong> (Pilot Company) je profesionální multiplatformní diagnostická a servisní aplikace pro pevné disky (HDD), SATA/NVMe SSD, USB úložiště a disková pole (Windows Storage Spaces, Windows dynamické disky / LDM softwarový RAID, Linux <code>mdadm</code> / <code>LVM</code>). Plně podporuje <strong>Windows 10 / 11</strong> a linuxové distribuce <strong>Fedora, Linux Mint, Ubuntu, Debian, Arch Linux i openSUSE</strong>.</p>
+    <h3>Hlavní novinky verze 3.3.4</h3>
+    <ul>
+      <li><strong>Zamčení aktualizačního kanálu v dialogu O programu (<code>gui/update_dialog.py</code>):</strong> editovatelné pole <code>QLineEdit</code> pro adresu aktualizací bylo nahrazeno čistým needitovatelným štítkem <code>QLabel</code> (<code>GitHub Releases (Pilotcz01/hdd-smart-test-updates)</code>), aby uživatel nemohl adresu omylem smazat ani přepsat.</li>
+      <li><strong>Ověření plynulého restartu po tiché aktualizaci (<code>installer/inno_setup.iss</code>, <code>updater.py</code>):</strong> odstraněn flag <code>skipifsilent</code> ze sekce <code>[Run]</code> a zachováno automatické spuštění nové verze po <code>/SILENT</code> aktualizaci (<code>skipifnotsilent</code>) spolu s vyčištěným prostředím bez <code>_PYI_*</code> / <code>PYI_*</code> / <code>MEIPASS</code> na Windows i Linuxu.</li>
+    </ul>
     <h3>Hlavní novinky verze 3.3.3</h3>
     <ul>
       <li><strong>Výchozí tmavý režim (Dark Mode) při prvním spuštění:</strong> při prvním spuštění aplikace bez uloženého <code>config.json</code> (nebo bez klíče <code>theme</code>) je motiv vzhledu nastaven natvrdo na tmavý režim (<code>dark</code>). Světlý režim zůstává dostupný přepínačem v hlavičce a uložená uživatelská volba má při dalších spuštěních vždy přednost.</li>
@@ -257,7 +262,7 @@
         <ul>
           <li><strong>Oprávnění:</strong> Administrátor (manifest <code>uac_admin=True</code>) pro plný S.M.A.R.T. přes přibalený <code>smartctl.exe</code>, čtení sektorů <code>\\.\PhysicalDriveX</code>, VSS snímky, LDM/Storage Spaces detekci a WMI/VDS správu oddílů.</li>
           <li><strong>Služby:</strong> <code>VSS</code> (Volume Shadow Copy) pro 1:1 klonování živého systému, <code>vds</code> / WMI Storage pro oddíly.</li>
-          <li><strong>Instalátor:</strong> kompaktní <code>01_Windows/HDDSmartTest-Setup-3.3.3.exe</code> (~30 MB, Inno Setup + <code>.sha256</code>).</li>
+          <li><strong>Instalátor:</strong> kompaktní <code>01_Windows/HDDSmartTest-Setup-3.3.4.exe</code> (~30 MB, Inno Setup + <code>.sha256</code>).</li>
         </ul>
       </div>
       <div class="os-box">
@@ -265,16 +270,16 @@
         <ul>
           <li><strong>Závislosti:</strong> <code>python3</code>, <code>PySide6</code>, <code>smartmontools</code>, <code>util-linux</code> (<code>lsblk</code>, <code>blkid</code>), <code>e2fsprogs</code>, <code>nvme-cli</code>, <code>parted</code>, <code>gdisk</code>, <code>polkit</code>, <code>libnotify</code> / <code>libnotify-bin</code> (pro <code>notify-send</code>).</li>
           <li><strong>Oprávnění:</strong> <code>root</code> přes <code>sudo -E</code> nebo <code>pkexec</code> pro plný S.M.A.R.T. a přímý test povrchu.</li>
-          <li><strong>Snadná instalace (3 kroky):</strong> rozbalte přenosný archiv <code>02_Linux/hdd-smart-test-3.3.3-linux.tar.gz</code> (obsahuje návody <code>JAK_NAINSTALOVAT.txt</code> / <code>HOW_TO_INSTALL.txt</code>), spusťte dvojklikem klikací spouštěč <code>INSTALOVAT.desktop</code> (otevře terminál, provede <code>./install-linux.sh</code> a počká na stisk Enter) nebo spusťte v terminálu <code>./install-linux.sh</code>, poté spusťte <strong>HDD Smart Test</strong> z nabídky aplikací. Pro <code>.deb</code> / <code>.rpm</code> balíčky slouží <code>installer/build_linux.sh</code>.</li>
+          <li><strong>Snadná instalace (3 kroky):</strong> rozbalte přenosný archiv <code>02_Linux/hdd-smart-test-3.3.4-linux.tar.gz</code> (obsahuje návody <code>JAK_NAINSTALOVAT.txt</code> / <code>HOW_TO_INSTALL.txt</code>), spusťte dvojklikem klikací spouštěč <code>INSTALOVAT.desktop</code> (otevře terminál, provede <code>./install-linux.sh</code> a počká na stisk Enter) nebo spusťte v terminálu <code>./install-linux.sh</code>, poté spusťte <strong>HDD Smart Test</strong> z nabídky aplikací. Pro <code>.deb</code> / <code>.rpm</code> balíčky slouží <code>installer/build_linux.sh</code>.</li>
         </ul>
       </div>
     </div>
     <h3>Struktura distribuční složky</h3>
     <pre>HDD smart test/
-├── 01_Windows/              # Windows instalátor (HDDSmartTest-Setup-3.3.3.exe + .sha256)
-├── 02_Linux/                # Linux balíček (hdd-smart-test-3.3.3-linux.tar.gz + .sha256)
+├── 01_Windows/              # Windows instalátor (HDDSmartTest-Setup-3.3.4.exe + .sha256)
+├── 02_Linux/                # Linux balíček (hdd-smart-test-3.3.4-linux.tar.gz + .sha256)
 ├── 03_Podklady_a_licence/   # LICENSE, qrcode.png a zdrojové soubory (Soubory_a_zdroje/)
-├── 04_Zalohy_verzi/         # Archiv předchozích verzí (3.3.2, 3.3.1, ...)
+├── 04_Zalohy_verzi/         # Archiv předchozích verzí (3.3.3, 3.3.2, ...)
 └── DOKUMENTACE.html         # Kompletní uživatelská a technická dokumentace</pre>
   </section>
 

@@ -1,4 +1,4 @@
-# HDD smart test v3.3.3 — Uživatelská a technická dokumentace
+# HDD smart test v3.3.4 — Uživatelská a technická dokumentace
 
 **© 2026 Jiří Bouda / Pilot Company — All Rights Reserved / Všechna práva vyhrazena**
 
@@ -6,9 +6,13 @@
 
 ---
 
-## 1. Přehled programu a novinky v3.3.3
+## 1. Přehled programu a novinky v3.3.4
 
 **HDD smart test** (Pilot Company) je multiplatformní (**Windows 10/11 & Linux — Fedora, Linux Mint, Ubuntu, Debian, Arch, openSUSE**) diagnostická a servisní aplikace pro pevné disky (HDD), SATA/NVMe SSD, USB úložiště a disková pole (Windows Storage Spaces, Windows dynamické disky / LDM softwarový RAID, Linux `mdadm` / `LVM`).
+
+### Hlavní novinky verze 3.3.4
+- **Zamčení aktualizačního kanálu v dialogu O programu (`gui/update_dialog.py`):** editovatelné textové pole `QLineEdit` pro URL aktualizací bylo nahrazeno čistým needitovatelným štítkem `QLabel` (`GitHub Releases (Pilotcz01/hdd-smart-test-updates)`), takže uživatel nemůže adresu omylem smazat ani přepsat.
+- **Ověření plynulého restartu po tiché aktualizaci (`installer/inno_setup.iss`, `updater.py`):** odstraněn flag `skipifsilent` z `[Run]` a zachováno automatické spuštění nové verze po `/SILENT` instalaci (`skipifnotsilent`) spolu s vyčištěným prostředím bez `_PYI_*` / `PYI_*` / `MEIPASS` v `.cmd` (Windows) i `.sh` (Linux).
 
 ### Hlavní novinky verze 3.3.3
 - **Výchozí tmavý režim (Dark Mode) při prvním spuštění:** když ještě neexistuje uložený `config.json` nebo v něm chybí klíč `theme`, aplikace se spustí vždy ve výchozím tmavém motivu (`dark`). Světlý režim zůstává dostupný přepínačem v hlavičce a uložená uživatelská volba má při dalších spuštěních vždy přednost.
@@ -35,7 +39,7 @@
 - **Kompletně přepracovaný světlý režim (Light Theme napříč všemi 7 záložkami, tmavý režim beze změny):** hlavní pozadí `#EEF2F6`, tmavě břidlicová horní lišta `#1E293B` se světlým textem `#F8FAFC`, moderní pilulkové záložky (`#E2E8F0` / aktivní `#2563EB`), vyvýšené bílé karty `QGroupBox` (`#FFFFFF`, `1px solid #CBD5E1`, `10px`), čisté šipky `QComboBox`/`QSpinBox` (`#F1F5F9` / `#334155`), zaoblený `QProgressBar` s modrým gradientem, plovoucí kontextové menu s ikonami kopírování, smaragdové pilulkové štítky *Dobrý / OK* (`#15803D` na `#DCFCE7`), bílé pozadí grafů a mapy sektorů s 1px mezerami, světlé varovné bannery (`#FEF2F2` / `#DC2626`), barevný štítek verdiktu v Servisu a barevně zvýrazněné úrovně logů (`INFO` `#2563EB`, `DEBUG` `#64748B`, `WARNING` `#B45309`, `ERROR` `#DC2626`).
 - **Čistý zelený indikátor stavu „Dobrý“ bez fajfky:** sytě zelený plný kruh a zelený levý proužek (`#22c55e`) pro *Dobrý*, oranžový (`#f59e0b`) pro *Pozor*, červený (`#ef4444`) pro *Kritický/Špatný* a šedý (`#64748b`) pro *Neznámý* — na horních kartách disků, na hlavní kartě *Stav disku* i na ikoně v System Tray.
 - **Čitelné obchodní názvy disků, stručné linuxové štítky a kontextové menu pravého tlačítka myši:** na horních kartách disků i v horním výběru zůstávají vždy stručné a jednotné názvy (Windows i Linux, např. `[Disk 0 • /] NVMe • Verbatim Vi3000 256GB • 238.5 GB`, `[Disk 1]`, `[Disk 3] Seagate Exos X18 18TB`; přípojné body jako `/boot/efi` nebo `swap` jsou pouze v řádku *Souborové systémy a přípojné body*). Převodník názvů odstraňuje obecné fráze z firmwaru (`Internal PCIe NVMe M.2 SSD`, `Solid State Drive`, `NVMe SSD`) a rozpoznává i značky Verbatim, SK hynix, Kioxia, WD SN*, Lexar aj. Pravým kliknutím na kartu disku se zobrazí přesný nezkrácený kód modelu, cesta zařízení (`/dev/nvme0n1`), sériové číslo (`S/N: ...`) a akce pro kopírování do schránky (lokalizováno do všech 25 jazyků).
-- **Uživatelsky přívětivá instalace pro Linux (Fedora, Mint, Ubuntu, Debian, Arch):** archiv `02_Linux/hdd-smart-test-3.3.3-linux.tar.gz` obsahuje přímo v kořenu soubory `JAK_NAINSTALOVAT.txt`, `HOW_TO_INSTALL.txt` a klikací spouštěč `INSTALOVAT.desktop` (`+x`, `Terminal=true`), který otevře terminál, spustí `./install-linux.sh` a po dokončení počká na stisk Enter.
+- **Uživatelsky přívětivá instalace pro Linux (Fedora, Mint, Ubuntu, Debian, Arch):** archiv `02_Linux/hdd-smart-test-3.3.4-linux.tar.gz` obsahuje přímo v kořenu soubory `JAK_NAINSTALOVAT.txt`, `HOW_TO_INSTALL.txt` a klikací spouštěč `INSTALOVAT.desktop` (`+x`, `Terminal=true`), který otevře terminál, spustí `./install-linux.sh` a po dokončení počká na stisk Enter.
 - **Detekce RAID polí (Windows LDM / Storage Spaces i Linux mdadm / LVM) a souborových systémů:** zobrazuje `Windows RAID 1 (NTFS)`, `Linux mdadm RAID 1 (ext4)`, `Linux LVM (XFS)`, `NTFS`, `exFAT`, `FAT32`, `ReFS`, `ext4`, `Btrfs`, `XFS`, `swap`, `RAW / Neformátováno` i tabulku oddílů (`GPT` / `MBR`).
 - **Okamžité přepínání disků přes asynchronní cache:** kliknutí na kartu disku okamžitě vykreslí data z paměťové cache `SmartCache` (žádné synchronní `smartctl`/WMI/`lsblk` v hlavním vlákně); aktualizace běží paralelně na pozadí (`ThreadPoolExecutor` / `QThreadPool`) a oddíly se načítají líně až při zobrazení záložky *Správa oddílů*.
 - **Monitoring na pozadí, System Tray, autostart a notifikace (Windows + Linux):** dynamická tray ikona dle nejhoršího disku, menu (*Otevřít*, *Zkontrolovat nyní*, *Ukončit*), bezpečné ošetření Linux DE bez tray, autostart minimalizovaně (Windows Plánovač úloh / `HKCU\...\Run`, Linux `~/.config/autostart/hdd-smart-test.desktop`) a anti-spam notifikace (Windows Toast + Linux `notify-send` včetně běhu pod `sudo`/`pkexec`).
@@ -89,10 +93,10 @@ Konfigurace (`config.json`):
 
 ```text
 HDD smart test/
-├── 01_Windows/              # HDDSmartTest-Setup-3.3.3.exe + .sha256
-├── 02_Linux/                # hdd-smart-test-3.3.3-linux.tar.gz + .sha256
+├── 01_Windows/              # HDDSmartTest-Setup-3.3.4.exe + .sha256
+├── 02_Linux/                # hdd-smart-test-3.3.4-linux.tar.gz + .sha256
 ├── 03_Podklady_a_licence/   # LICENSE, qrcode.png a Soubory_a_zdroje/
-├── 04_Zalohy_verzi/         # Archiv starších verzí (3.3.2, 3.3.1, ...)
+├── 04_Zalohy_verzi/         # Archiv starších verzí (3.3.3, 3.3.2, ...)
 └── DOKUMENTACE.html         # Kompletní HTML dokumentace
 ```
 
@@ -107,7 +111,7 @@ pytest -v
 ```
 
 Linux instalace (Fedora, Linux Mint, Ubuntu, Debian, Arch):
-1. Rozbalte archiv `02_Linux/hdd-smart-test-3.3.3-linux.tar.gz` (návod v kořenu: `JAK_NAINSTALOVAT.txt` / `HOW_TO_INSTALL.txt`).
+1. Rozbalte archiv `02_Linux/hdd-smart-test-3.3.4-linux.tar.gz` (návod v kořenu: `JAK_NAINSTALOVAT.txt` / `HOW_TO_INSTALL.txt`).
 2. Spusťte dvojklikem `INSTALOVAT.desktop` (otevře terminál, provede `./install-linux.sh` a počká na Enter) nebo v terminálu `./install-linux.sh`.
 3. Spusťte **HDD Smart Test** z nabídky aplikací.
 
