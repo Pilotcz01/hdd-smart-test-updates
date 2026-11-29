@@ -8,11 +8,11 @@
 Profesionální nástroj pro **S.M.A.R.T. diagnostiku**, **real-time monitoring zdraví disků**, **správu oddílů** a **1:1 klonování systému** pro **Windows** a **Linux**.  
 Přehledné barevné indikátory zdraví, testy výkonu i povrchu, detekce RAID polí a okamžité přepínání disků v jednom čistém rozhraní se světlým i tmavým motivem.
 
-![HDD SMART Test v3.3.2 — Hlavní okno aplikace (S.M.A.R.T. diagnostika)](docs/Snímek%20obrazovky%202026-11-29%20170527.png)
+![HDD SMART Test v3.3.3 — Hlavní okno aplikace (S.M.A.R.T. diagnostika)](docs/Snímek%20obrazovky%202026-11-29%20170527.png)
 
-*Hlavní okno aplikace (verze v3.3.2) — přehled stavu všech disků, živý graf teploty a tabulka S.M.A.R.T. atributů.*
+*Hlavní okno aplikace (verze v3.3.3) — přehled stavu všech disků, živý graf teploty a tabulka S.M.A.R.T. atributů.*
 
-![HDD SMART Test v3.3.2 — Kontextové menu pravého tlačítka s detailními raw informacemi o firmwaru disku](docs/Snímek%20obrazovky%202026-11-29%20170540.png)
+![HDD SMART Test v3.3.3 — Kontextové menu pravého tlačítka s detailními raw informacemi o firmwaru disku](docs/Snímek%20obrazovky%202026-11-29%20170540.png)
 
 *Kontextové menu pravého tlačítka myši na kartě disku — přesný raw kód modelu z firmwaru, sériové číslo (S/N), cesta zařízení a rychlé kopírování do schránky.*
 
@@ -55,22 +55,22 @@ Přehledné barevné indikátory zdraví, testy výkonu i povrchu, detekce RAID 
 
 ### Windows (10 / 11, 64-bit)
 
-1. Stáhněte nejnovější instalátor (`HDDSmartTest-Setup-3.3.2.exe`) nebo aktuální vydání ze stránky [**GitHub Releases**](https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest).
+1. Stáhněte nejnovější instalátor (`HDDSmartTest-Setup-3.3.3.exe`) nebo aktuální vydání ze stránky [**GitHub Releases**](https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest).
 2. Spusťte stažený soubor a aplikaci jako **Správce (Administrator)** (instalátor i samotná aplikace vyžádají oprávnění UAC automaticky).
 3. *(Volitelně)* Ověřte integritu staženého instalátoru podle `.sha256` v PowerShellu:
 
 ```powershell
-Get-FileHash .\HDDSmartTest-Setup-3.3.2.exe -Algorithm SHA256
+Get-FileHash .\HDDSmartTest-Setup-3.3.3.exe -Algorithm SHA256
 ```
 
 ### Linux (Fedora, Ubuntu, Linux Mint, Debian, Arch, openSUSE)
 
-Stáhněte archiv `hdd-smart-test-3.3.2-linux.tar.gz` z [**GitHub Releases**](https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest), rozbalte jej a spusťte instalaci i program přes terminál:
+Stáhněte archiv `hdd-smart-test-3.3.3-linux.tar.gz` z [**GitHub Releases**](https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest), rozbalte jej a spusťte instalaci i program přes terminál:
 
 ```bash
-curl -fLO https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.2/hdd-smart-test-3.3.2-linux.tar.gz
-tar -xzf hdd-smart-test-3.3.2-linux.tar.gz
-cd hdd-smart-test-3.3.2
+curl -fLO https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.3/hdd-smart-test-3.3.3-linux.tar.gz
+tar -xzf hdd-smart-test-3.3.3-linux.tar.gz
+cd hdd-smart-test-3.3.3
 chmod +x install-linux.sh
 ./install-linux.sh
 sudo -E ~/.local/bin/hdd-smart-test
@@ -88,16 +88,16 @@ sudo -E ~/.local/bin/hdd-smart-test
 | **Detailní info o firmwaru & raw S.M.A.R.T.** | Kliknutím pravým tlačítkem myši na libovolnou kartu disku zobrazíte přesný nezkrácený kód modelu z firmwaru, sériové číslo (S/N) i cestu zařízení s kopírováním do schránky. Kompletní raw S.M.A.R.T. atributy a technické detaily jsou přehledně dostupné v tabulce a sbalitelném panelu. |
 | **1:1 klonování systému & správa oddílů** | Přímé sektorové klonování běžícího systému (VSS na Windows) a kompletní správa oddílů (vytvoření, mazání, změna velikosti, převod MBR/GPT, detekce Windows Storage Spaces / LDM RAID a Linux `mdadm` / `LVM`) bez nutnosti externích nástrojů, včetně bezpečného mazání dat (Data Wiper). |
 | **Benchmark, test povrchu & servisní reporty** | Měření výkonu (SEQ1M / RND4K, IOPS, průměrná a P99 odezva), vizuální test povrchu (40 × 25 bloků s tepelnou ochranou) a export servisních protokolů jedním kliknutím do HTML, CSV a JSON. |
-| **Automatické aktualizace s bezpečným přepsáním** | Při každém startu proběhne tichá asynchronní kontrola nejnovějšího vydání na GitHubu (`releases/latest`, timeout 5 s). Při nalezení novější verze se zobrazí viditelná oznamovací lišta s tlačítkem **Aktualizovat nyní** — stažení do dočasné složky, korektní ukončení běžící instance, bezpečné přepsání bez chyby `Access Denied` (s UAC elevací na Windows / `pkexec` na Linuxu) a opětovné spuštění nové verze. |
-| **Multiplatformní běh & moderní rozhraní** | Nativní podpora pro **Windows 10/11** i **Linux** (Fedora, Ubuntu, Linux Mint, Debian, Arch, openSUSE), přepracovaný světlý (s plným kontrastem všech rozbalovacích nabídek) i tmavý motiv, okamžité asynchronní přepínání disků z cache a **25 jazyků** s výchozí **češtinou** při prvním spuštění. |
+| **Automatické aktualizace s bezpečným přepsáním** | Při každém startu proběhne tichá asynchronní kontrola nejnovějšího vydání na GitHubu (`releases/latest`, timeout 5 s). Při nalezení novější verze se zobrazí viditelná oznamovací lišta s tlačítkem **Aktualizovat nyní** — stažení do dočasné složky, korektní ukončení běžící instance, tiché bezpečné přepsání s vyčištěným prostředím bez `_PYI_*` (`%TEMP%\hdd_smart_update.cmd` + `/SILENT` na Windows / `.sh` s `pkexec` na Linuxu) a automatické spuštění nové verze. |
+| **Multiplatformní běh & moderní rozhraní** | Nativní podpora pro **Windows 10/11** i **Linux** (Fedora, Ubuntu, Linux Mint, Debian, Arch, openSUSE), výchozí **tmavý režim** s přepínačem do světlého motivu, okamžité asynchronní přepínání disků z cache a **25 jazyků** s automatickou detekcí podle OS a státu (fallback `Angličtina US`). |
 
 ---
 
 ## Dokumentace a zdroje
 
-- [Podrobná dokumentace (DOKUMENTACE.md)](DOKUMENTACE.md) — kompletní uživatelský a technický přehled funkcí verze `v3.3.2`
+- [Podrobná dokumentace (DOKUMENTACE.md)](DOKUMENTACE.md) — kompletní uživatelský a technický přehled funkcí verze `v3.3.3`
 - [HTML dokumentace (DOKUMENTACE.html)](DOKUMENTACE.html) — plně formátovaná webová příručka pro prohlížeč
-- [Přehled změn a vydání (Releases)](https://github.com/Pilotcz01/hdd-smart-test-updates/releases) — stažení aktuální verze `v3.3.2` i starších balíčků
+- [Přehled změn a vydání (Releases)](https://github.com/Pilotcz01/hdd-smart-test-updates/releases) — stažení aktuální verze `v3.3.3` i starších balíčků
 - [Nahlášení chyby (Issues)](https://github.com/Pilotcz01/hdd-smart-test-updates/issues) — hlášení problémů a návrhy nových funkcí
 
 ---

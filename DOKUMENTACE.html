@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HDD smart test v3.3.2 — Uživatelská a technická dokumentace</title>
+  <title>HDD smart test v3.3.3 — Uživatelská a technická dokumentace</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -194,7 +194,7 @@
 <div class="container">
 
   <header>
-    <h1>HDD smart test v3.3.2</h1>
+    <h1>HDD smart test v3.3.3</h1>
     <p class="subtitle">Multiplatformní uživatelská a technická dokumentace (Windows 10/11 &amp; Linux)</p>
     <p class="meta"><strong>&copy; 2026 Jiří Bouda / Pilot Company — All Rights Reserved / Všechna práva vyhrazena</strong></p>
   </header>
@@ -202,7 +202,7 @@
   <nav class="toc">
     <h2>Obsah dokumentace</h2>
     <ol>
-      <li><a href="#prehled">Přehled programu a novinky v3.3.2</a></li>
+      <li><a href="#prehled">Přehled programu a novinky v3.3.3</a></li>
       <li><a href="#pozdavky">Systémové požadavky (Windows &amp; Linux)</a></li>
       <li><a href="#indikatory">Barevné indikátory stavu disku</a></li>
       <li><a href="#nazvy-raid">Čitelné názvy disků, RAID pole a souborové systémy</a></li>
@@ -216,8 +216,14 @@
   </nav>
 
   <section id="prehled">
-    <h2>1. Přehled programu a novinky ve verzi 3.3.2</h2>
+    <h2>1. Přehled programu a novinky ve verzi 3.3.3</h2>
     <p><strong>HDD smart test</strong> (Pilot Company) je profesionální multiplatformní diagnostická a servisní aplikace pro pevné disky (HDD), SATA/NVMe SSD, USB úložiště a disková pole (Windows Storage Spaces, Windows dynamické disky / LDM softwarový RAID, Linux <code>mdadm</code> / <code>LVM</code>). Plně podporuje <strong>Windows 10 / 11</strong> a linuxové distribuce <strong>Fedora, Linux Mint, Ubuntu, Debian, Arch Linux i openSUSE</strong>.</p>
+    <h3>Hlavní novinky verze 3.3.3</h3>
+    <ul>
+      <li><strong>Výchozí tmavý režim (Dark Mode) při prvním spuštění:</strong> při prvním spuštění aplikace bez uloženého <code>config.json</code> (nebo bez klíče <code>theme</code>) je motiv vzhledu nastaven natvrdo na tmavý režim (<code>dark</code>). Světlý režim zůstává dostupný přepínačem v hlavičce a uložená uživatelská volba má při dalších spuštěních vždy přednost.</li>
+      <li><strong>Automatická detekce jazyka podle systému a státu (<code>i18n.py</code>):</strong> při absenci uloženého klíče <code>language</code> v <code>config.json</code> aplikace automaticky vybere jazyk podle OS a země kombinací Windows <code>GetUserDefaultUILanguage()</code>, Qt <code>QLocale.system().name()</code>, proměnných prostředí a <code>locale.getlocale()</code> (<code>en_GB</code> &rarr; <code>en-GB</code>, ostatní <code>en_*</code> &rarr; <code>en-US</code>, <code>cs</code>/<code>_CZ</code> &rarr; <code>cs</code>, <code>sk</code>/<code>_SK</code> &rarr; <code>sk</code>, <code>de</code>/<code>_DE</code>/<code>_AT</code> &rarr; <code>de</code>, <code>pl</code>/<code>_PL</code> &rarr; <code>pl</code> atd. pro všech 25 jazyků; pro nepodporované jazyky fallback <code>en-US</code>). V přepínači jazyků zůstává <em>Angličtina US</em> na 1. pozici.</li>
+      <li><strong>Oprava spouštění instalátoru při auto-aktualizaci (<code>updater.py</code>, <code>installer/inno_setup.iss</code>):</strong> na Windows se generuje <code>%TEMP%\hdd_smart_update.cmd</code> (UTF-8 bez BOM) spuštěný s čistým prostředím bez <code>_PYI_*</code>/<code>PYI_*</code>/<code>MEIPASS</code> a příznakem <code>CREATE_NEW_CONSOLE</code>; skript počká na ukončení PID a spustí Inno Setup příkazem <code>start "" /WAIT "%SETUP_EXE%" /SILENT /CLOSEAPPLICATIONS /FORCECLOSEAPPLICATIONS</code>. Sekce <code>[Run]</code> v <code>inno_setup.iss</code> novou verzi po tiché instalaci automaticky spustí s čistým prostředím (<code>ClearPyInstallerEnv()</code>). Na Linuxu běží aktualizační <code>.sh</code> skript (<code>chmod +x</code>, <code>start_new_session=True</code>, <code>unset _PYI_*</code>, <code>pkexec</code>/<code>sudo</code>) s restartem na pozadí.</li>
+    </ul>
     <h3>Hlavní novinky verze 3.3.2</h3>
     <ul>
       <li><strong>Oprava chyby PyInstalleru po aktualizaci (<code>Security validation failure: invalid originating onefile parent process (PID not found)!</code>):</strong> při spouštění externího aktualizačního skriptu (<code>.cmd</code> na Windows i <code>.sh</code> na Linuxu) se v <code>updater.py</code> vyčistí prostředí funkcí <code>build_clean_subprocess_env()</code> od proměnných <code>_PYI_*</code>, <code>PYI_*</code> a <code>MEIPASS</code>. Proměnné jsou pro jistotu uvolňovány i přímo v shellu generovaných skriptů i v <code>install-linux.sh</code> a spouštěči <code>~/.local/bin/hdd-smart-test</code>, takže nově nainstalovaná verze startuje vždy bez chyby chybějícího rodičovského PID.</li>
@@ -251,7 +257,7 @@
         <ul>
           <li><strong>Oprávnění:</strong> Administrátor (manifest <code>uac_admin=True</code>) pro plný S.M.A.R.T. přes přibalený <code>smartctl.exe</code>, čtení sektorů <code>\\.\PhysicalDriveX</code>, VSS snímky, LDM/Storage Spaces detekci a WMI/VDS správu oddílů.</li>
           <li><strong>Služby:</strong> <code>VSS</code> (Volume Shadow Copy) pro 1:1 klonování živého systému, <code>vds</code> / WMI Storage pro oddíly.</li>
-          <li><strong>Instalátor:</strong> kompaktní <code>01_Windows/HDDSmartTest-Setup-3.3.2.exe</code> (~30 MB, Inno Setup + <code>.sha256</code>).</li>
+          <li><strong>Instalátor:</strong> kompaktní <code>01_Windows/HDDSmartTest-Setup-3.3.3.exe</code> (~30 MB, Inno Setup + <code>.sha256</code>).</li>
         </ul>
       </div>
       <div class="os-box">
@@ -259,16 +265,16 @@
         <ul>
           <li><strong>Závislosti:</strong> <code>python3</code>, <code>PySide6</code>, <code>smartmontools</code>, <code>util-linux</code> (<code>lsblk</code>, <code>blkid</code>), <code>e2fsprogs</code>, <code>nvme-cli</code>, <code>parted</code>, <code>gdisk</code>, <code>polkit</code>, <code>libnotify</code> / <code>libnotify-bin</code> (pro <code>notify-send</code>).</li>
           <li><strong>Oprávnění:</strong> <code>root</code> přes <code>sudo -E</code> nebo <code>pkexec</code> pro plný S.M.A.R.T. a přímý test povrchu.</li>
-          <li><strong>Snadná instalace (3 kroky):</strong> rozbalte přenosný archiv <code>02_Linux/hdd-smart-test-3.3.2-linux.tar.gz</code> (obsahuje návody <code>JAK_NAINSTALOVAT.txt</code> / <code>HOW_TO_INSTALL.txt</code>), spusťte dvojklikem klikací spouštěč <code>INSTALOVAT.desktop</code> (otevře terminál, provede <code>./install-linux.sh</code> a počká na stisk Enter) nebo spusťte v terminálu <code>./install-linux.sh</code>, poté spusťte <strong>HDD Smart Test</strong> z nabídky aplikací. Pro <code>.deb</code> / <code>.rpm</code> balíčky slouží <code>installer/build_linux.sh</code>.</li>
+          <li><strong>Snadná instalace (3 kroky):</strong> rozbalte přenosný archiv <code>02_Linux/hdd-smart-test-3.3.3-linux.tar.gz</code> (obsahuje návody <code>JAK_NAINSTALOVAT.txt</code> / <code>HOW_TO_INSTALL.txt</code>), spusťte dvojklikem klikací spouštěč <code>INSTALOVAT.desktop</code> (otevře terminál, provede <code>./install-linux.sh</code> a počká na stisk Enter) nebo spusťte v terminálu <code>./install-linux.sh</code>, poté spusťte <strong>HDD Smart Test</strong> z nabídky aplikací. Pro <code>.deb</code> / <code>.rpm</code> balíčky slouží <code>installer/build_linux.sh</code>.</li>
         </ul>
       </div>
     </div>
     <h3>Struktura distribuční složky</h3>
     <pre>HDD smart test/
-├── 01_Windows/              # Windows instalátor (HDDSmartTest-Setup-3.3.2.exe + .sha256)
-├── 02_Linux/                # Linux balíček (hdd-smart-test-3.3.2-linux.tar.gz + .sha256)
+├── 01_Windows/              # Windows instalátor (HDDSmartTest-Setup-3.3.3.exe + .sha256)
+├── 02_Linux/                # Linux balíček (hdd-smart-test-3.3.3-linux.tar.gz + .sha256)
 ├── 03_Podklady_a_licence/   # LICENSE, qrcode.png a zdrojové soubory (Soubory_a_zdroje/)
-├── 04_Zalohy_verzi/         # Archiv předchozích verzí (3.3.1, 3.3.0, ...)
+├── 04_Zalohy_verzi/         # Archiv předchozích verzí (3.3.2, 3.3.1, ...)
 └── DOKUMENTACE.html         # Kompletní uživatelská a technická dokumentace</pre>
   </section>
 
@@ -373,7 +379,7 @@
 
   <section id="lokalizace">
     <h2>8. Lokalizace (25 jazyků v češtině) a konfigurace</h2>
-    <p>Všech 25 jazyků (24 úředních jazyků EU + americká angličtina) má čisté české názvy bez závorek a sjednoceně zarovnané PNG vlajky (28×18 px) pro přesné svislé zarovnání textů v rozbalovacím seznamu:</p>
+    <p>Všech 25 jazyků (24 úředních jazyků EU + americká angličtina) má čisté české názvy bez závorek a sjednoceně zarovnané PNG vlajky (28×18 px) pro přesné svislé zarovnání textů v rozbalovacím seznamu. Na 1. pozici seznamu je <strong>Angličtina US</strong> (<code>en-US</code>). Při prvním spuštění bez uloženého <code>config.json</code> se jazyk detekuje automaticky podle OS a státu (<code>GetUserDefaultUILanguage</code>, <code>QLocale.system().name()</code>, <code>locale.getlocale()</code>; fallback <code>en-US</code>) a výchozí vzhled je <strong>tmavý režim (Dark Mode)</strong>:</p>
     <table>
       <thead>
         <tr>
@@ -386,10 +392,10 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td><code>cs</code></td><td><strong>Čeština</strong></td><td><code>cs.png</code></td><td><code>it</code></td><td>Italština</td><td><code>it.png</code></td></tr>
-        <tr><td><code>sk</code></td><td><strong>Slovenština</strong></td><td><code>sk.png</code></td><td><code>lt</code></td><td>Litevština</td><td><code>lt.png</code></td></tr>
-        <tr><td><code>sl</code></td><td><strong>Slovinština</strong></td><td><code>sl.png</code></td><td><code>lv</code></td><td>Lotyština</td><td><code>lv.png</code></td></tr>
-        <tr><td><code>en-US</code></td><td>Angličtina US</td><td><code>en-us.png</code></td><td><code>hu</code></td><td>Maďarština</td><td><code>hu.png</code></td></tr>
+        <tr><td><code>en-US</code></td><td><strong>Angličtina US</strong></td><td><code>en-us.png</code></td><td><code>it</code></td><td>Italština</td><td><code>it.png</code></td></tr>
+        <tr><td><code>cs</code></td><td><strong>Čeština</strong></td><td><code>cs.png</code></td><td><code>lt</code></td><td>Litevština</td><td><code>lt.png</code></td></tr>
+        <tr><td><code>sk</code></td><td><strong>Slovenština</strong></td><td><code>sk.png</code></td><td><code>lv</code></td><td>Lotyština</td><td><code>lv.png</code></td></tr>
+        <tr><td><code>sl</code></td><td><strong>Slovinština</strong></td><td><code>sl.png</code></td><td><code>hu</code></td><td>Maďarština</td><td><code>hu.png</code></td></tr>
         <tr><td><code>en-GB</code></td><td>Angličtina UK</td><td><code>en-gb.png</code></td><td><code>mt</code></td><td>Maltština</td><td><code>mt.png</code></td></tr>
         <tr><td><code>bg</code></td><td>Bulharština</td><td><code>bg.png</code></td><td><code>de</code></td><td>Němčina</td><td><code>de.png</code></td></tr>
         <tr><td><code>da</code></td><td>Dánština</td><td><code>da.png</code></td><td><code>nl</code></td><td>Nizozemština</td><td><code>nl.png</code></td></tr>
@@ -422,7 +428,7 @@
     <ul>
       <li><strong>1:1 klonování (<code>vss_cloner.py</code>):</strong> sektorová migrace živého Windows přes <code>Win32_ShadowCopy</code> (VSS) s bezpečným zamykáním svazků (<code>FSCTL_LOCK_VOLUME</code> / <code>FSCTL_DISMOUNT_VOLUME</code>).</li>
       <li><strong>Správa oddílů (<code>win_disk_api.py</code>):</strong> oficiální WMI <code>ROOT\Microsoft\Windows\Storage</code> / VDS / Win32 <code>DeviceIoControl</code>, <code>mbr2gpt.exe</code> a čtecí podpora LDM dynamických disků; na Linuxu <code>parted</code>, <code>sgdisk</code>, <code>mkfs.ext4</code>, <code>lsblk</code> a <code>blkid</code>.</li>
-      <li><strong>Automatické aktualizace a podpora:</strong> asynchronní kontrola při startu (timeout 5 s) vůči <code>https://raw.githubusercontent.com/Pilotcz01/hdd-smart-test-updates/main/version.json</code> i GitHub API <code>releases/latest</code> (<code>tag_name</code>), viditelná oznamovací lišta s tlačítkem <em>Aktualizovat nyní</em>, bezpečné přepsání běžící aplikace bez chyby <code>Access Denied</code> (externí <code>.cmd</code> s UAC <code>RunAs</code> na Windows / <code>.sh</code> na Linuxu) a PayPal QR kód v dialogu <em>O programu</em>.</li>
+      <li><strong>Automatické aktualizace a podpora:</strong> asynchronní kontrola při startu (timeout 5 s) vůči <code>https://raw.githubusercontent.com/Pilotcz01/hdd-smart-test-updates/main/version.json</code> i GitHub API <code>releases/latest</code> (<code>tag_name</code>), viditelná oznamovací lišta s tlačítkem <em>Aktualizovat nyní</em>, spolehlivé přepsání běžící aplikace bez chyby <code>Access Denied</code> ani chyby PyInstalleru (<code>%TEMP%\hdd_smart_update.cmd</code> bez BOM s <code>CREATE_NEW_CONSOLE</code>, vyčištěným prostředím bez <code>_PYI_*</code>, tichou instalací <code>/SILENT</code> a automatickým restartem v Inno Setup <code>[Run]</code> na Windows; oddělený <code>.sh</code> skript s <code>unset _PYI_*</code> a <code>pkexec</code>/<code>sudo</code> na Linuxu) a PayPal QR kód v dialogu <em>O programu</em>.</li>
     </ul>
     <pre>pytest -v
 # nebo:

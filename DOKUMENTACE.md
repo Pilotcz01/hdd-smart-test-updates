@@ -1,4 +1,4 @@
-# HDD smart test v3.3.2 — Uživatelská a technická dokumentace
+# HDD smart test v3.3.3 — Uživatelská a technická dokumentace
 
 **© 2026 Jiří Bouda / Pilot Company — All Rights Reserved / Všechna práva vyhrazena**
 
@@ -6,9 +6,17 @@
 
 ---
 
-## 1. Přehled programu a novinky v3.3.2
+## 1. Přehled programu a novinky v3.3.3
 
 **HDD smart test** (Pilot Company) je multiplatformní (**Windows 10/11 & Linux — Fedora, Linux Mint, Ubuntu, Debian, Arch, openSUSE**) diagnostická a servisní aplikace pro pevné disky (HDD), SATA/NVMe SSD, USB úložiště a disková pole (Windows Storage Spaces, Windows dynamické disky / LDM softwarový RAID, Linux `mdadm` / `LVM`).
+
+### Hlavní novinky verze 3.3.3
+- **Výchozí tmavý režim (Dark Mode) při prvním spuštění:** když ještě neexistuje uložený `config.json` nebo v něm chybí klíč `theme`, aplikace se spustí vždy ve výchozím tmavém motivu (`dark`). Světlý režim zůstává dostupný přepínačem v hlavičce a uložená uživatelská volba má při dalších spuštěních vždy přednost.
+- **Automatická detekce jazyka podle OS a státu při prvním spuštění (`i18n.py`):** při absenci klíče `language` v `config.json` aplikace automaticky detekuje jazyk a zemi uživatele kombinací Windows `GetUserDefaultUILanguage()`, Qt `QLocale.system().name()`, proměnných prostředí a `locale.getlocale()`. Podporuje přesné varianty angličtiny (`en_GB` → `en-GB`, ostatní `en_*` → `en-US`) i mapování podle kódu jazyka a země (`cs`/`_CZ` → `cs`, `sk`/`_SK` → `sk`, `de`/`_DE`/`_AT` → `de`, `pl`/`_PL` → `pl` atd. pro všech 25 jazyků) s výchozím fallbackem na `en-US` (*Angličtina US*). V přepínači jazyků je *Angličtina US* na 1. pozici; ručně uložená volba v `config.json` má vždy přednost.
+- **Oprava spolehlivého spuštění instalátoru při auto-aktualizaci na Windows i Linuxu (`updater.py`, `installer/inno_setup.iss`):**
+  - Na Windows generuje `%TEMP%\hdd_smart_update.cmd` (UTF-8 bez BOM) spuštěný s čistým prostředím bez `_PYI_*` / `PYI_*` / `MEIPASS` a příznakem `CREATE_NEW_CONSOLE`. Skript počká na ukončení PID staré instance a spustí Inno Setup příkazem `start "" /WAIT "%SETUP_EXE%" /SILENT /CLOSEAPPLICATIONS /FORCECLOSEAPPLICATIONS`.
+  - V `installer/inno_setup.iss` sekce `[Run]` zajišťuje automatické spuštění nové verze i v tichém režimu (`/SILENT`) s vyčištěným prostředím (`ClearPyInstallerEnv()` v `InitializeSetup`).
+  - Na Linuxu aktualizační `.sh` skript (`chmod +x`, `start_new_session=True`, `unset _PYI_*`) bezpečně přepíše balíček (`.tar.gz`, `.deb`, `.rpm` přes `pkexec`/`sudo`) a znovu spustí aplikaci na pozadí.
 
 ### Hlavní novinky verze 3.3.2
 - **Oprava chyby PyInstalleru po aktualizaci na Windows i Linuxu (`Security validation failure: invalid originating onefile parent process (PID not found)!`):** před spuštěním externího aktualizačního skriptu (`.cmd` na Windows / `.sh` na Linuxu) se v `updater.py` vyčistí prostředí (`build_clean_subprocess_env()`) od proměnných `_PYI_*`, `PYI_*` a `MEIPASS`; vyčištění proměnných probíhá pro jistotu i na úrovni shellu přímo v generovaném `.cmd` / `.sh` skriptu i v `install-linux.sh` a vygenerovaném spouštěči `~/.local/bin/hdd-smart-test`. Nově nainstalovaná verze se tak vždy spustí čistě bez chyby chybějícího rodičovského PID.
@@ -27,7 +35,7 @@
 - **Kompletně přepracovaný světlý režim (Light Theme napříč všemi 7 záložkami, tmavý režim beze změny):** hlavní pozadí `#EEF2F6`, tmavě břidlicová horní lišta `#1E293B` se světlým textem `#F8FAFC`, moderní pilulkové záložky (`#E2E8F0` / aktivní `#2563EB`), vyvýšené bílé karty `QGroupBox` (`#FFFFFF`, `1px solid #CBD5E1`, `10px`), čisté šipky `QComboBox`/`QSpinBox` (`#F1F5F9` / `#334155`), zaoblený `QProgressBar` s modrým gradientem, plovoucí kontextové menu s ikonami kopírování, smaragdové pilulkové štítky *Dobrý / OK* (`#15803D` na `#DCFCE7`), bílé pozadí grafů a mapy sektorů s 1px mezerami, světlé varovné bannery (`#FEF2F2` / `#DC2626`), barevný štítek verdiktu v Servisu a barevně zvýrazněné úrovně logů (`INFO` `#2563EB`, `DEBUG` `#64748B`, `WARNING` `#B45309`, `ERROR` `#DC2626`).
 - **Čistý zelený indikátor stavu „Dobrý“ bez fajfky:** sytě zelený plný kruh a zelený levý proužek (`#22c55e`) pro *Dobrý*, oranžový (`#f59e0b`) pro *Pozor*, červený (`#ef4444`) pro *Kritický/Špatný* a šedý (`#64748b`) pro *Neznámý* — na horních kartách disků, na hlavní kartě *Stav disku* i na ikoně v System Tray.
 - **Čitelné obchodní názvy disků, stručné linuxové štítky a kontextové menu pravého tlačítka myši:** na horních kartách disků i v horním výběru zůstávají vždy stručné a jednotné názvy (Windows i Linux, např. `[Disk 0 • /] NVMe • Verbatim Vi3000 256GB • 238.5 GB`, `[Disk 1]`, `[Disk 3] Seagate Exos X18 18TB`; přípojné body jako `/boot/efi` nebo `swap` jsou pouze v řádku *Souborové systémy a přípojné body*). Převodník názvů odstraňuje obecné fráze z firmwaru (`Internal PCIe NVMe M.2 SSD`, `Solid State Drive`, `NVMe SSD`) a rozpoznává i značky Verbatim, SK hynix, Kioxia, WD SN*, Lexar aj. Pravým kliknutím na kartu disku se zobrazí přesný nezkrácený kód modelu, cesta zařízení (`/dev/nvme0n1`), sériové číslo (`S/N: ...`) a akce pro kopírování do schránky (lokalizováno do všech 25 jazyků).
-- **Uživatelsky přívětivá instalace pro Linux (Fedora, Mint, Ubuntu, Debian, Arch):** archiv `02_Linux/hdd-smart-test-3.3.2-linux.tar.gz` obsahuje přímo v kořenu soubory `JAK_NAINSTALOVAT.txt`, `HOW_TO_INSTALL.txt` a klikací spouštěč `INSTALOVAT.desktop` (`+x`, `Terminal=true`), který otevře terminál, spustí `./install-linux.sh` a po dokončení počká na stisk Enter.
+- **Uživatelsky přívětivá instalace pro Linux (Fedora, Mint, Ubuntu, Debian, Arch):** archiv `02_Linux/hdd-smart-test-3.3.3-linux.tar.gz` obsahuje přímo v kořenu soubory `JAK_NAINSTALOVAT.txt`, `HOW_TO_INSTALL.txt` a klikací spouštěč `INSTALOVAT.desktop` (`+x`, `Terminal=true`), který otevře terminál, spustí `./install-linux.sh` a po dokončení počká na stisk Enter.
 - **Detekce RAID polí (Windows LDM / Storage Spaces i Linux mdadm / LVM) a souborových systémů:** zobrazuje `Windows RAID 1 (NTFS)`, `Linux mdadm RAID 1 (ext4)`, `Linux LVM (XFS)`, `NTFS`, `exFAT`, `FAT32`, `ReFS`, `ext4`, `Btrfs`, `XFS`, `swap`, `RAW / Neformátováno` i tabulku oddílů (`GPT` / `MBR`).
 - **Okamžité přepínání disků přes asynchronní cache:** kliknutí na kartu disku okamžitě vykreslí data z paměťové cache `SmartCache` (žádné synchronní `smartctl`/WMI/`lsblk` v hlavním vlákně); aktualizace běží paralelně na pozadí (`ThreadPoolExecutor` / `QThreadPool`) a oddíly se načítají líně až při zobrazení záložky *Správa oddílů*.
 - **Monitoring na pozadí, System Tray, autostart a notifikace (Windows + Linux):** dynamická tray ikona dle nejhoršího disku, menu (*Otevřít*, *Zkontrolovat nyní*, *Ukončit*), bezpečné ošetření Linux DE bez tray, autostart minimalizovaně (Windows Plánovač úloh / `HKCU\...\Run`, Linux `~/.config/autostart/hdd-smart-test.desktop`) a anti-spam notifikace (Windows Toast + Linux `notify-send` včetně běhu pod `sudo`/`pkexec`).
@@ -69,7 +77,7 @@
 
 ## 5. Lokalizace (25 jazyků) a konfigurace
 
-Všech 25 jazyků má čisté české názvy bez závorek (`Čeština`, `Slovenština`, `Slovinština`, `Angličtina US`, `Angličtina UK`, `Bulharština`, `Dánština`, `Estonština`, `Finština`, `Francouzština`, `Chorvatština`, `Irština`, `Italština`, `Litevština`, `Lotyština`, `Maďarština`, `Maltština`, `Němčina`, `Nizozemština`, `Polština`, `Portugalština`, `Rumunština`, `Řečtina`, `Španělština`, `Švédština`) a jednotně zarovnané vlajky.
+Všech 25 jazyků má čisté české názvy bez závorek (`Angličtina US` na 1. pozici, `Čeština`, `Slovenština`, `Slovinština`, `Angličtina UK`, `Bulharština`, `Dánština`, `Estonština`, `Finština`, `Francouzština`, `Chorvatština`, `Irština`, `Italština`, `Litevština`, `Lotyština`, `Maďarština`, `Maltština`, `Němčina`, `Nizozemština`, `Polština`, `Portugalština`, `Rumunština`, `Řečtina`, `Španělština`, `Švédština`) a jednotně zarovnané vlajky. Při prvním spuštění se jazyk automaticky vybere podle systému a státu (fallback `en-US`) a výchozí motiv je tmavý (`dark`).
 
 Konfigurace (`config.json`):
 - Windows: `%APPDATA%\HDD smart test\config.json`
@@ -81,10 +89,10 @@ Konfigurace (`config.json`):
 
 ```text
 HDD smart test/
-├── 01_Windows/              # HDDSmartTest-Setup-3.3.2.exe + .sha256
-├── 02_Linux/                # hdd-smart-test-3.3.2-linux.tar.gz + .sha256
+├── 01_Windows/              # HDDSmartTest-Setup-3.3.3.exe + .sha256
+├── 02_Linux/                # hdd-smart-test-3.3.3-linux.tar.gz + .sha256
 ├── 03_Podklady_a_licence/   # LICENSE, qrcode.png a Soubory_a_zdroje/
-├── 04_Zalohy_verzi/         # Archiv starších verzí (3.3.1, 3.3.0, ...)
+├── 04_Zalohy_verzi/         # Archiv starších verzí (3.3.2, 3.3.1, ...)
 └── DOKUMENTACE.html         # Kompletní HTML dokumentace
 ```
 
@@ -99,7 +107,7 @@ pytest -v
 ```
 
 Linux instalace (Fedora, Linux Mint, Ubuntu, Debian, Arch):
-1. Rozbalte archiv `02_Linux/hdd-smart-test-3.3.2-linux.tar.gz` (návod v kořenu: `JAK_NAINSTALOVAT.txt` / `HOW_TO_INSTALL.txt`).
+1. Rozbalte archiv `02_Linux/hdd-smart-test-3.3.3-linux.tar.gz` (návod v kořenu: `JAK_NAINSTALOVAT.txt` / `HOW_TO_INSTALL.txt`).
 2. Spusťte dvojklikem `INSTALOVAT.desktop` (otevře terminál, provede `./install-linux.sh` a počká na Enter) nebo v terminálu `./install-linux.sh`.
 3. Spusťte **HDD Smart Test** z nabídky aplikací.
 
