@@ -1,23 +1,23 @@
 {
-    "version":  "3.2.0",
+    "version":  "3.3.0",
     "url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest",
     "download_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/latest",
-    "release_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.2.0",
+    "release_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.3.0",
     "downloads":  {
                       "windows":  {
-                                      "url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.2.0/HDDSmartTest-Setup-3.2.0.exe",
-                                      "sha256":  "4375106fa63702da352b54305e37697449627eccee5a1bb52e7109f33bf57650",
-                                      "sha256_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.2.0/HDDSmartTest-Setup-3.2.0.exe.sha256"
+                                      "url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/HDDSmartTest-Setup-3.3.0.exe",
+                                      "sha256":  "1032f975610a4ff1e5976cf0368f27416c496a25e991b9ad8479ecdab11356cb",
+                                      "sha256_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/HDDSmartTest-Setup-3.3.0.exe.sha256"
                                   },
                       "linux":  {
-                                    "url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.2.0/hdd-smart-test-3.2.0-linux.tar.gz",
-                                    "tar_gz":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.2.0/hdd-smart-test-3.2.0-linux.tar.gz",
-                                    "sha256":  "515c39fe96cfc614b20ae1f9b1a9e8c617fe2c64609d1a8f3383d6d2ba0b402f",
-                                    "sha256_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.2.0/hdd-smart-test-3.2.0-linux.tar.gz.sha256",
-                                    "release_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.2.0"
+                                    "url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/hdd-smart-test-3.3.0-linux.tar.gz",
+                                    "tar_gz":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/hdd-smart-test-3.3.0-linux.tar.gz",
+                                    "sha256":  "cfe42f0b89b7f2d7736865924425f7a1cc3bc2bae8742b74e50187eb21e68783",
+                                    "sha256_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/hdd-smart-test-3.3.0-linux.tar.gz.sha256",
+                                    "release_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/tag/v3.3.0"
                                 }
                   },
-    "sha256":  "4375106fa63702da352b54305e37697449627eccee5a1bb52e7109f33bf57650",
-    "sha256_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.2.0/HDDSmartTest-Setup-3.2.0.exe.sha256",
-    "notes":  "v3.2.0: Čisté barevné indikátory stavu disku (zelená bez fajfky), čitelné obchodní názvy disků s kontextovým menu pravého tlačítka myši (přesný kód modelu + S/N a kopírování do schránky), detekce RAID polí (Windows LDM / Storage Spaces i Linux mdadm / LVM) a souborových systémů (GPT/MBR), okamžité přepínání disků přes asynchronní cache, monitoring na pozadí se System Tray, autostartem a notifikacemi, Single Instance ochrana, 25 jazyků v češtině a klikací Linux instalátor (INSTALOVAT.desktop + JAK_NAINSTALOVAT.txt)."
+    "sha256":  "1032f975610a4ff1e5976cf0368f27416c496a25e991b9ad8479ecdab11356cb",
+    "sha256_url":  "https://github.com/Pilotcz01/hdd-smart-test-updates/releases/download/v3.3.0/HDDSmartTest-Setup-3.3.0.exe.sha256",
+    "notes":  "v3.3.0: Kompletní modernizace světlého režimu (Light Theme) napříč všemi 7 záložkami (hlavní pozadí #EEF2F6, tmavě břidlicová horní lišta #1E293B, moderní pilulkové záložky, vyvýšené bílé karty, opravené šipky ComboBox/SpinBox, plovoucí kontextové menu s ikonami kopírování, smaragdové štítky OK, barevné úrovně logů) a sjednocené stručné zobrazení linuxových disků ([Disk 0 • /] NVMe • Verbatim Vi3000 256GB • 238.5 GB)."
 }
